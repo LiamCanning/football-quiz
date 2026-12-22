@@ -162,6 +162,9 @@ nav a.on{color:#111111;box-shadow:inset 0 -3px 0 var(--blue)}
 .cell:hover{background:#e3e7ee}
 .cell .q{font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:35px;color:#566070;line-height:1}
 .cell .c{font-size:14px;color:var(--mut);font-weight:600}
+.dxsel{font-size:15px;padding:6px 8px;min-height:38px;width:100%;margin-top:4px}
+.cell .c{line-height:1.25;white-space:nowrap;text-align:center}
+@media(max-width:560px){.cell{aspect-ratio:1;padding:4px;gap:2px}.cell:not(.open){height:auto}.cell .c{font-size:12.5px}.cell .q{font-size:26px}.gwrap{grid-template-columns:minmax(64px,.75fr) repeat(3,minmax(0,1fr))}.ghd img{max-width:100%}.gwrap>.ghd:nth-child(4n+5){gap:3px;padding:0;font-size:12.5px;line-height:1.1;overflow-wrap:anywhere}.gwrap>.ghd:nth-child(4n+5) .cr{zoom:.66}.gwrap>.ghd:nth-child(-n+4){gap:4px;padding:2px 0}.gwrap>.ghd:nth-child(-n+4) .cr{zoom:.8}}
 .cell.open{background:linear-gradient(180deg,#dcfce7,#dcfce7);box-shadow:inset 0 0 0 1.5px var(--ok);justify-content:flex-start;overflow:auto;aspect-ratio:auto;min-height:100%}
 .cell.open ul{list-style:none;margin:0;padding:0;font-size:14px;font-weight:600;line-height:1.35;text-align:center}
 .cell.open li:first-child{font-family:Inter,system-ui,sans-serif;font-size:17px;color:#111111}
@@ -601,11 +604,12 @@ nav a{color:#3d4450}nav a.on{color:#111;box-shadow:inset 0 -4px 0 #facc15}
 </div><div class="sbar"><div class="wrap sb" id="sb"></div></div></header>
 <main id="app"><div class="wrap hero"><h1>Loading the quiz</h1></div></main>
 <div class="wrap"><footer>Transfers, fees, goals, heights and careers from Transfermarkt's open dataset (data to the end of 2025/26; fees as Transfermarkt records them). Club badges from Transfermarkt. Loans are excluded where the data shows the player going back to his old club.</footer></div>
-<script src="data.js?v=261222g"></script>
-<script src="xis.js?v=261222g"></script>
-<script src="games2.js?v=261222g"></script>
-<script src="geo.js?v=261222g"></script>
-<script src="games3.js?v=261222g"></script>
+<script src="data.js?v=261222h"></script>
+<script src="xis.js?v=261222h"></script>
+<script src="games2.js?v=261222h"></script>
+<script src="geo.js?v=261222h"></script>
+<script src="games3.js?v=261222h"></script>
+<script src="leagues.js?v=261222h"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -629,7 +633,7 @@ function crest(id, s = 56) {
     return `<span class="cr txt" style="width:${s}px;height:${s}px;font-size:${s * .36}px">${esc(t)}</span>`;
   }
   const inner = Math.round(s * .82);
-  return `<span class="cr" style="width:${s}px;height:${s}px;--f:${Math.round(s * .36)}px" data-t="${esc(crT(id))}" data-f="${Math.round(s * .36)}"><img src="c/${id}.webp?v=261222g" width="${inner}" height="${inner}" alt="" onload="this.classList.add('ok')" onerror="crErr(this)"></span>`;
+  return `<span class="cr" style="width:${s}px;height:${s}px;--f:${Math.round(s * .36)}px" data-t="${esc(crT(id))}" data-f="${Math.round(s * .36)}"><img src="c/${id}.webp?v=261222h" width="${inner}" height="${inner}" alt="" onload="this.classList.add('ok')" onerror="crErr(this)"></span>`;
 }
 /* a crest that fails to load is fetched once more, then shows the club's initials: never a blank circle */
 const crT = id => nm(id).replace(/^(FC|AC|AS|SS|SL|SC|CF|CD|RC|1\.)\s+/i, '').split(/\s+/).map(w => w[0]).join('').slice(0, 3);
@@ -672,8 +676,8 @@ const GAMES = [
  {id:'rank', ic:'rk', t:'Rank It', d:'Four things, one order. A point for every one in the right place.', sec:'Thinkers'},
  {id:'grid', ic:'grid', t:'Club Grid', d:'Name a player who played for both clubs.', sec:'Thinkers'},
  {id:'xi', ic:'xi', t:'Top XI', d:'One Premier League season, one stat. Name the eleven who topped it, one per club in each line.', sec:'Big rounds'},
- {id:'plxi', ic:'xi', t:'PL All-Time XI', d:'Pick a Premier League XI by a stat, line by line. Same pick as the other team scores nothing.', sec:'Big rounds'},
- {id:'derby', ic:'xi', t:'Serie A v LaLiga', d:'One team picks a Serie A all-time XI, the other LaLiga. Shirt v shirt on the numbers; most goals wins.', sec:'Big rounds'},
+ {id:'plxi', ic:'xi', t:'PL All-Time XI', d:'Pick a Premier League XI by a stat, line by line. Same pick as the other team scores nothing. New round: new stats.', sec:'Big rounds'},
+ {id:'derby', ic:'xi', t:'League v League', d:'Each team picks a league and an all-time XI from it (Serie A v LaLiga to start). Shirt v shirt on the numbers; most goals wins. New round: new stats, new leagues.', sec:'Big rounds'},
  {id:'f501', ic:'cw', t:'Football 501', d:'Darts rules. Name players, take their numbers off 501, finish between 0 and -10. Up to four players.', sec:'Big rounds'},
  {id:'h2h', ic:'cw', t:'Head to Head', d:'One v one. Bid how many you can name in 30 seconds; highest bid has to deliver.', sec:'Big rounds'},
  {id:'country', ic:'mc', t:'Mystery Country', d:'Name the country from its outline. Teams take turns; a miss shows how far off and which way.', sec:'Not football'},
@@ -1232,7 +1236,7 @@ function GRr(anim) {
       const {tot, names} = cellInfo(k), o = own[k];
       if (o) return `<div class="cell open w${o.t} ${inLine.has(k) ? 'ln' : ''}"><span class="won">${esc(tn[o.t])} +${o.pts}</span><b class="grp">${esc(o.n)}</b></div>`;
       if (st.rev) return grRevCell(names);
-      return `<button class="cell ${st.sel === k ? 'sel' : ''}" data-cell="${k}"><span class="q">?</span><span class="c">${tot} answers, ${gp(tot)} pt${gp(tot) > 1 ? 's' : ''}</span></button>`;
+      return `<button class="cell ${st.sel === k ? 'sel' : ''}" data-cell="${k}"><span class="q">?</span><span class="c">${tot} answers<br>${gp(tot)} pt${gp(tot) > 1 ? 's' : ''}</span></button>`;
     };
     h += `<div class="cut glow stage ${anim ? 'pop' : ''}">
      <div class="grscore">${[0, 1].map(i => `<div class="t${i} ${turn === i ? 'up' : ''}"><b>${esc(tn[i])}</b><span>${sq[i].length} square${sq[i].length === 1 ? '' : 's'}${bon[i] ? `, ${bon[i]} line${bon[i] > 1 ? 's' : ''}` : ''}</span><em>${sq[i].reduce((a, o) => a + o.pts, 0) + bon[i] * GRB} pts</em></div>`).join('')}</div>
@@ -1863,10 +1867,16 @@ const PXLG = {
   sa: {t: 'Serie A', lines: [['Goalkeeper', 1, 'gk', 'Serie A appearances', 'anyone with 150+ league appearances'], ['Defenders', 4, 'def', 'Serie A appearances', 'anyone with 150+ league appearances'], ['Midfielders', 3, 'mid', 'Serie A appearances', 'anyone with 150+ league appearances'], ['Forwards', 3, 'goals', 'Serie A goals']]},
   la: {t: 'LaLiga', lines: [['Goalkeeper', 1, 'gk', 'LaLiga appearances', 'anyone with 150+ league appearances'], ['Defenders', 4, 'def', 'LaLiga appearances', 'anyone with 150+ league appearances'], ['Midfielders', 3, 'mid', 'LaLiga appearances', 'anyone with 150+ league appearances'], ['Forwards', 3, 'goals', 'LaLiga goals']]}
 };
-function pxNew() { S.px = {lg: 'pl', line: 0, picks: {}, rev: {}, top: false}; }
+const PXR = [{t: 'Classic', l: PXLG.pl.lines},
+  {t: 'Goals', l: [['Goalkeeper', 1, 'gk_apps', 'PL appearances', 0, 1], ['Defenders', 4, 'def_goals', 'PL goals', 0, 1], ['Midfielders', 3, 'mid_goals', 'PL goals', 0, 1], ['Forwards', 3, 'fwd_goals', 'PL goals', 0, 1]]},
+  {t: 'Winners', l: [['Goalkeeper', 1, 'gk_wins', 'PL wins', 0, 1], ['Defenders', 4, 'def_wins', 'PL wins', 0, 1], ['Midfielders', 3, 'mid_apps', 'PL appearances', 0, 1], ['Forwards', 3, 'fwd_ast', 'PL assists', 0, 1]]},
+  {t: 'Hard men', l: [['Goalkeeper', 1, 'gk_yc', 'PL yellow cards', 0, 1], ['Defenders', 4, 'def_yc', 'PL yellow cards', 0, 1], ['Midfielders', 3, 'mid_yc', 'PL yellow cards', 0, 1], ['Forwards', 3, 'fwd_apps', 'PL appearances', 0, 1]]}];
+const pxLines = () => PXR[S.px.set || 0].l;
+const pxList = L => L[5] ? LX.pl[L[2]] : G3.xi.pl[L[2]];
+function pxNew(n = 0) { S.px = {lg: 'pl', line: 0, picks: {}, rev: {}, top: false, n, set: n % PXR.length}; }
 function PXg() { if (!S.px || S.px.lg !== 'pl') pxNew(); $('#app').innerHTML = frame(gameOf('plxi')); PXr(); }
 function pxScore(lg, ln) {
-  const L = PXLG[lg].lines[ln], list = G3.xi[lg][L[2]], P = S.px.picks[ln] || [[], []];
+  const L = pxLines()[ln], list = pxList(L), P = S.px.picks[ln] || [[], []];
   const hit = P.map(ps => ps.map(g => g ? list.find(r => match(g, r[0])) || null : null));
   const names = hit.map(hs => hs.map(r => r?.[0]));
   return hit.map((hs, i) => hs.map((r, j) => {
@@ -1879,31 +1889,31 @@ function pxScore(lg, ln) {
 }
 function pxTot(i) { let s = 0; for (const ln in S.px.rev) if (S.px.rev[ln]) s += pxScore(S.px.lg, +ln)[i].reduce((a, x) => a + x.v, 0); return s; }
 function PXr() {
-  const st = S.px, G = PXLG[st.lg], ln = st.line, L = G.lines[ln], t = T(), nm = i => esc(t.names[i]), rv = st.rev[ln], P = st.picks[ln] ??= [Array(L[1]).fill(''), Array(L[1]).fill('')];
+  const st = S.px, lines = pxLines(), ln = st.line, L = lines[ln], t = T(), nm = i => esc(t.names[i]), rv = st.rev[ln], P = st.picks[ln] ??= [Array(L[1]).fill(''), Array(L[1]).fill('')];
   let h = '';
-  h += `<div class="bar"><div class="chips">${G.lines.map((l, i) => `<button class="chip ${i === ln ? 'on' : ''} ${st.rev[i] ? 'dn' : ''}" data-pxln="${i}">${l[0]}</button>`).join('')}</div></div>`;
-  h += `<div class="cut glow stage pop"><div class="qhd"><span class="tag2">Line ${ln + 1} of 4</span><span class="muted small">Score = the stat. Same pick as the other team = 0.</span></div>`;
+  h += `<div class="bar"><div class="chips">${lines.map((l, i) => `<button class="chip ${i === ln ? 'on' : ''} ${st.rev[i] ? 'dn' : ''}" data-pxln="${i}">${l[0]}</button>`).join('')}<button class="chip" id="pxnew" type="button">New round</button></div></div>`;
+  h += `<div class="cut glow stage pop"><div class="qhd"><span class="tag2">Round ${(st.n || 0) + 1}: ${PXR[st.set || 0].t} · line ${ln + 1} of 4</span><span class="muted small">Score = the stat. Same pick as the other team = 0.</span></div>`;
   h += `<div class="pxhd"><span>${L[0]}</span><b>${L[1]} pick${L[1] > 1 ? 's' : ''}</b><em>Most ${L[3]}</em></div>`;
   const sc = rv ? pxScore(st.lg, ln) : null;
   h += `<div class="pxcols">${[0, 1].map(i => `<div class="pxcol t${i}"><div class="pxt"><b class="t${i}">${nm(i)}</b>${rv ? `<span>${sc[i].reduce((a, x) => a + x.v, 0)}</span>` : ''}</div>${P[i].map((g, j) => rv ? `<div class="pxr ${sc[i][j].k}"><span>${esc(sc[i][j].g || '-')}</span><em>${esc(sc[i][j].t)}</em></div>` : `<input class="inp" data-px="${i},${j}" value="${esc(g)}" placeholder="${L[0].replace(/s$/, '')} ${L[1] > 1 ? j + 1 : ''}" autocapitalize="words" autocomplete="off">`).join('')}</div>`).join('')}</div>`;
-  if (!rv) h += `<div class="aprow"><button class="btn gold" id="pxrev" type="button">Reveal ${L[0].toLowerCase()}</button></div><p class="muted small">Teams write their ${L[0].toLowerCase()} down in secret; the host types both in, then reveals. Scores for ${L[4] || `the all-time top ${G3.xi[st.lg][L[2]].length}`}.</p>`;
+  if (!rv) h += `<div class="aprow"><button class="btn gold" id="pxrev" type="button">Reveal ${L[0].toLowerCase()}</button></div><p class="muted small">Teams write their ${L[0].toLowerCase()} down in secret; the host types both in, then reveals. Scores for ${L[4] || `the all-time top ${pxList(L).length}${L[5] ? ' ' + L[0].toLowerCase() + ', by the position the Premier League lists' : ''}`}.</p>`;
   else {
     h += `<div class="pxtot"><span class="t0">${nm(0)} <b>${pxTot(0)}</b></span><small>Running total</small><span class="t1"><b>${pxTot(1)}</b> ${nm(1)}</span></div>`;
-    h += `<div class="aprow">${ln < 3 ? `<button class="btn gold" id="pxnext" type="button">Next: ${G.lines[ln + 1][0]}</button>` : ''}<button class="btn ghost" id="pxredo" type="button">Edit picks</button><button class="btn ghost" id="pxtop" type="button">${st.top ? 'Hide' : 'Show'} the top 20</button></div>`;
-    if (st.top) h += `<ol class="pxtop">${G3.xi[st.lg][L[2]].slice(0, 20).map(r => `<li><span>${esc(r[0])}</span><b>${r[1]}</b></li>`).join('')}</ol>`;
+    h += `<div class="aprow">${ln < 3 ? `<button class="btn gold" id="pxnext" type="button">Next: ${lines[ln + 1][0]}</button>` : `<button class="btn gold" id="pxnew2" type="button">New round: ${PXR[((st.n || 0) + 1) % PXR.length].t}</button>`}<button class="btn ghost" id="pxredo" type="button">Edit picks</button><button class="btn ghost" id="pxtop" type="button">${st.top ? 'Hide' : 'Show'} the top 20</button></div>`;
+    if (st.top) h += `<ol class="pxtop">${pxList(L).slice(0, 20).map(r => `<li><span>${esc(r[0])}</span><b>${r[1]}</b></li>`).join('')}</ol>`;
     if (ln === 3) { const a = pxTot(0), b = pxTot(1); h += `<div class="answer pop"><small>Full time</small><div class="disp">${a === b ? 'All square' : `<b class="t${a > b ? 0 : 1}">${nm(a > b ? 0 : 1)}</b> win ${Math.max(a, b)}-${Math.min(a, b)}`}</div><p class="qnote">Winners get 3 quiz points.</p></div>`; }
   }
   $('#body').innerHTML = h + `</div>`;
 }
 function pxAward() {
-  const st = S.px, t = T(), key = K('px' + st.lg); hclear(key);
+  const st = S.px, t = T(), key = K('px' + st.lg + (st.n ? 'r' + st.n : '')); hclear(key);
   if (![0, 1, 2, 3].every(l => st.rev[l])) return;
   const a = pxTot(0), b = pxTot(1); if (a === b) return;
-  t.hist.push({team: a > b ? 0 : 1, pts: 3, label: PXL, ans: PXLG[st.lg].t + ' XI', q: 0, key});
+  t.hist.push({team: a > b ? 0 : 1, pts: 3, label: PXL, ans: `Premier League XI, round ${(st.n || 0) + 1} (${PXR[st.set || 0].t.toLowerCase()})`, q: 0, key});
 }
 document.addEventListener('input', e => { const x = e.target.dataset?.px; if (!x || !S.px) return; const [i, j] = x.split(',').map(Number); S.px.picks[S.px.line][i][j] = e.target.value; save(); });
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-pxlg],[data-pxln],#pxrev,#pxnext,#pxredo,#pxtop'); if (!b || !S.px) return;
+  const b = e.target.closest('[data-pxlg],[data-pxln],#pxrev,#pxnext,#pxredo,#pxtop,#pxnew,#pxnew2'); if (!b || !S.px) return;
   const st = S.px;
   if (b.dataset.pxlg) { if (b.dataset.pxlg !== st.lg) { hclear(K('px' + st.lg)); pxNew(b.dataset.pxlg); } }
   else if (b.dataset.pxln) st.line = +b.dataset.pxln;
@@ -1911,60 +1921,71 @@ document.addEventListener('click', e => {
   else if (b.id === 'pxnext') { st.line++; st.top = false; }
   else if (b.id === 'pxredo') st.rev[st.line] = false;
   else if (b.id === 'pxtop') st.top = !st.top;
+  else if (b.id === 'pxnew' || b.id === 'pxnew2') { pxNew((st.n || 0) + 1); save(); SB(); return PXr(); }
   pxAward(); save(); SB(); PXr();
 });
 
 /* ---------- Top Five ---------- */
-/* ---------- Serie A v LaLiga ---------- */
-const DXL = 'Serie A v LaLiga', DXT = {sa: 'Serie A', la: 'LaLiga'};
-const DXLN = [['Goalkeeper', 1, 'gk', 'appearances'], ['Defenders', 4, 'def', 'appearances'], ['Midfielders', 3, 'mid', 'appearances'], ['Forwards', 3, 'goals', 'goals']];
-function dxNew() { S.dx = {sw: !!S.dx?.sw, line: 0, picks: {}, rev: {}, top: false}; }
-const dxLg = i => ((i === 0) !== !!S.dx.sw) ? 'sa' : 'la';
-function DXg() { if (!S.dx) dxNew(); $('#app').innerHTML = frame(gameOf('derby')); DXr(); }
-function dxList(lg, ln) { const k = DXLN[ln][2], X = G3.xi[lg]; if (k === 'goals' || k === 'gk') return X[k]; const gk = new Set(X.gk.map(r => r[0])), seen = new Set(X[k].map(r => r[0])); return [...X[k], ...X.apps.filter(r => !gk.has(r[0]) && !seen.has(r[0]))].sort((a, b) => b[1] - a[1]); }
+/* ---------- League v League (was Serie A v LaLiga) ---------- */
+const DXL = 'League v League', DXT = {sa: 'Serie A', la: 'LaLiga', bl: 'Bundesliga', l1: 'Ligue 1', pl: 'Premier League', ed: 'Eredivisie'};
+const DXS = [{t: 'Classic', l: [['Goalkeeper', 1, 'gk_apps', 'appearances'], ['Defenders', 4, 'def_apps', 'appearances'], ['Midfielders', 3, 'mid_apps', 'appearances'], ['Forwards', 3, 'goals', 'goals']]},
+  {t: 'Goals', l: [['Goalkeeper', 1, 'gk_min', 'minutes'], ['Defenders', 4, 'def_goals', 'goals'], ['Midfielders', 3, 'mid_goals', 'goals'], ['Forwards', 3, 'goals', 'goals']]},
+  {t: 'Minutes', l: [['Goalkeeper', 1, 'gk_min', 'minutes'], ['Defenders', 4, 'def_min', 'minutes'], ['Midfielders', 3, 'mid_min', 'minutes'], ['Forwards', 3, 'fwd_min', 'minutes']]}];
+const dxLines = () => DXS[S.dx?.set || 0].l;
+const dxLgs = () => Object.keys(DXT).filter(k => LX.lg[k]);
+function dxNew(n = 0) { const lg = S.dx?.lg || (S.dx?.sw ? ['la', 'sa'] : ['sa', 'la']); S.dx = {lg, n, set: n % DXS.length, line: 0, picks: {}, rev: {}, top: false}; }
+const dxLg = i => S.dx.lg[i];
+function DXg() { if (!S.dx) dxNew(); if (!S.dx.lg) { S.dx.lg = S.dx.sw ? ['la', 'sa'] : ['sa', 'la']; S.dx.set = S.dx.n = 0; } $('#app').innerHTML = frame(gameOf('derby')); DXr(); }
+function dxList(lg, ln) {
+  const k = dxLines()[ln][2], O = {gk_apps: 'gk', def_apps: 'def', mid_apps: 'mid', goals: 'goals'}[k], X = G3.xi[lg];
+  if (!(S.dx.set || 0) && X && O) { if (O === 'goals' || O === 'gk') return X[O]; const gk = new Set(X.gk.map(r => r[0])), seen = new Set(X[O].map(r => r[0])); return [...X[O], ...X.apps.filter(r => !gk.has(r[0]) && !seen.has(r[0]))].sort((a, b) => b[1] - a[1]); }
+  return LX.lg[lg][k];
+}
 function dxFind(lg, ln, g) { return g ? dxList(lg, ln).find(r => match(g, r[0])) || null : null; }
 function dxScore(ln) {
-  const L = DXLN[ln], P = S.dx.picks[ln] || [[], []];
+  const L = dxLines()[ln], P = S.dx.picks[ln] || [[], []];
   const hit = [0, 1].map(i => Array.from({length: L[1]}, (_, j) => dxFind(dxLg(i), ln, P[i][j])));
   const val = [0, 1].map(i => hit[i].map((r, j) => r && hit[i].findIndex(x => x && x[0] === r[0]) === j ? r[1] : 0));
   return Array.from({length: L[1]}, (_, j) => { const a = val[0][j], b = val[1][j]; return {w: a === b ? -1 : a > b ? 0 : 1, c: [0, 1].map(i => ({g: hit[i][j]?.[0] || P[i][j] || '', v: val[i][j], t: !P[i][j] ? 'No pick' : !hit[i][j] ? 'Not on the list' : val[i][j] ? '' : 'Picked twice'}))}; });
 }
 function dxGoals() { const g = [0, 0]; for (const ln in S.dx.rev) if (S.dx.rev[ln]) dxScore(+ln).forEach(d => { if (d.w >= 0) g[d.w]++; }); return g; }
 function DXr() {
-  const st = S.dx, ln = st.line, L = DXLN[ln], t = T(), nm = i => esc(t.names[i]), rv = st.rev[ln], P = st.picks[ln] ??= [Array(L[1]).fill(''), Array(L[1]).fill('')];
+  const st = S.dx, ln = st.line, L = dxLines()[ln], t = T(), nm = i => esc(t.names[i]), rv = st.rev[ln], P = st.picks[ln] ??= [Array(L[1]).fill(''), Array(L[1]).fill('')];
   const any = Object.values(st.rev).some(Boolean), g = dxGoals(), one = L[0].replace(/s$/, '');
-  let h = `<div class="bar"><div class="chips">${DXLN.map((l, i) => `<button class="chip ${i === ln ? 'on' : ''} ${st.rev[i] ? 'dn' : ''}" data-dxln="${i}">${l[0]}</button>`).join('')}</div></div>`;
-  h += `<div class="cut glow stage pop"><div class="qhd"><span class="tag2">Line ${ln + 1} of 4</span><span class="muted small">Shirt v shirt. Higher number scores a goal.</span></div>`;
+  let h = `<div class="bar"><div class="chips">${dxLines().map((l, i) => `<button class="chip ${i === ln ? 'on' : ''} ${st.rev[i] ? 'dn' : ''}" data-dxln="${i}">${l[0]}</button>`).join('')}</div></div>`;
+  h = h.replace('</div></div>', '<button class="chip" id="dxnew" type="button">New round</button></div></div>');
+  h += `<div class="cut glow stage pop"><div class="qhd"><span class="tag2">Round ${(st.n || 0) + 1}: ${DXS[st.set || 0].t} · line ${ln + 1} of 4</span><span class="muted small">Shirt v shirt. Higher number scores a goal.</span></div>`;
   h += `<div class="pxhd"><span>${L[0]}</span><b>${L[1]} pick${L[1] > 1 ? 's' : ''}</b><em>Most league ${L[3]}</em></div>`;
-  h += `<div class="dxd dxh">${[0, 1].map(i => `<div class="dxn"><b class="t${i}">${nm(i)}</b><span class="dxlg">${DXT[dxLg(i)]}</span></div>`).join('')}</div>`;
+  h += `<div class="dxd dxh">${[0, 1].map(i => `<div class="dxn"><b class="t${i}">${nm(i)}</b>${any ? `<span class="dxlg">${DXT[dxLg(i)]}</span>` : `<select class="inp dxsel" data-dxlg="${i}" aria-label="${nm(i)} league">${dxLgs().map(k => `<option value="${k}"${k === dxLg(i) ? ' selected' : ''}>${DXT[k]}</option>`).join('')}</select>`}</div>`).join('')}</div>`;
   if (!rv) {
     h += Array.from({length: L[1]}, (_, j) => `<div class="dxd">${[0, 1].map(i => `<input class="inp" data-dx="${i},${j}" value="${esc(P[i][j] || '')}" placeholder="${one}${L[1] > 1 ? ' ' + (j + 1) : ''}" autocapitalize="words" autocomplete="off">`).join('')}</div>`).join('');
-    h += `<div class="aprow"><button class="btn gold" id="dxrev" type="button">Reveal ${L[0].toLowerCase()}</button>${any ? '' : `<button class="btn ghost" id="dxsw" type="button">Swap leagues</button>`}</div><p class="muted small">Each team writes its ${L[0].toLowerCase()} down in secret${L[1] > 1 ? ', in shirt order' : ''}. The host types both in, then reveals. ${L[1] > 1 ? `${one} 1 plays ${one.toLowerCase()} 1, and so on: the` : 'The'} higher ${L[3]} total scores a goal. A player who is not on his league's all-time list scores nothing. The host has the final say on positions.</p>`;
+    h += `<div class="aprow"><button class="btn gold" id="dxrev" type="button">Reveal ${L[0].toLowerCase()}</button></div><p class="muted small">Each team writes its ${L[0].toLowerCase()} down in secret${L[1] > 1 ? ', in shirt order' : ''}. The host types both in, then reveals. ${L[1] > 1 ? `${one} 1 plays ${one.toLowerCase()} 1, and so on: the` : 'The'} higher ${L[3]} total scores a goal. A player who is not on his league's all-time list scores nothing. ${(st.set || 0) || !['sa', 'la'].includes(dxLg(0)) || !['sa', 'la'].includes(dxLg(1)) ? 'Lists: each league\'s 150 most-capped players per position, positions as Transfermarkt has them (Premier League from 1992). ' : ''}The host has the final say on positions. Pick the leagues before the first reveal.</p>`;
   } else {
     h += dxScore(ln).map(d => `<div class="dxd">${[0, 1].map(i => `<div class="dxc ${d.w === i ? 'win' : d.w < 0 ? '' : 'lose'}"><span>${esc(d.c[i].g || '-')}</span><b>${d.c[i].v}</b>${d.c[i].t ? `<em>${d.c[i].t}</em>` : ''}</div>`).join('')}</div>`).join('');
     h += `<div class="pxtot"><span class="t0">${nm(0)} <b>${g[0]}</b></span><small>Goals</small><span class="t1"><b>${g[1]}</b> ${nm(1)}</span></div>`;
-    h += `<div class="aprow">${ln < 3 ? `<button class="btn gold" id="dxnext" type="button">Next: ${DXLN[ln + 1][0]}</button>` : ''}<button class="btn ghost" id="dxredo" type="button">Edit picks</button><button class="btn ghost" id="dxtop" type="button">${st.top ? 'Hide' : 'Show'} the best picks</button></div>`;
-    if (st.top) h += `<div class="dxd dxtopw">${[0, 1].map(i => `<ol class="pxtop">${G3.xi[dxLg(i)][DXLN[ln][2]].slice(0, 10).map(r => `<li><span>${esc(r[0])}</span><b>${r[1]}</b></li>`).join('')}</ol>`).join('')}</div>`;
+    h += `<div class="aprow">${ln < 3 ? `<button class="btn gold" id="dxnext" type="button">Next: ${dxLines()[ln + 1][0]}</button>` : `<button class="btn gold" id="dxnew2" type="button">New round: ${DXS[((st.n || 0) + 1) % DXS.length].t}</button>`}<button class="btn ghost" id="dxredo" type="button">Edit picks</button><button class="btn ghost" id="dxtop" type="button">${st.top ? 'Hide' : 'Show'} the best picks</button></div>`;
+    if (st.top) h += `<div class="dxd dxtopw">${[0, 1].map(i => `<ol class="pxtop">${dxList(dxLg(i), ln).slice(0, 10).map(r => `<li><span>${esc(r[0])}</span><b>${r[1]}</b></li>`).join('')}</ol>`).join('')}</div>`;
     if ([0, 1, 2, 3].every(l => st.rev[l])) h += `<div class="answer pop"><small>Full time</small><div class="disp">${DXT[dxLg(0)]} ${g[0]}-${g[1]} ${DXT[dxLg(1)]}</div><p class="qnote">${g[0] === g[1] ? 'A draw: no quiz points.' : `<b class="t${g[0] > g[1] ? 0 : 1}">${nm(g[0] > g[1] ? 0 : 1)}</b> win and take 3 quiz points.`}</p></div>`;
   }
   $('#body').innerHTML = h + `</div>`;
 }
 function dxAward() {
-  const t = T(), key = K('dx'); hclear(key);
+  const t = T(), key = K('dx' + (S.dx.n ? 'r' + S.dx.n : '')); hclear(key);
   if (![0, 1, 2, 3].every(l => S.dx.rev[l])) return;
   const g = dxGoals(); if (g[0] === g[1]) return;
   t.hist.push({team: g[0] > g[1] ? 0 : 1, pts: 3, label: DXL, ans: `${DXT[dxLg(0)]} ${g[0]}-${g[1]} ${DXT[dxLg(1)]}`, q: 0, key});
 }
+document.addEventListener('change', e => { const x = e.target.dataset?.dxlg; if (x == null || !S.dx) return; S.dx.lg[+x] = e.target.value; save(); DXr(); });
 document.addEventListener('input', e => { const x = e.target.dataset?.dx; if (!x || !S.dx) return; const [i, j] = x.split(',').map(Number); S.dx.picks[S.dx.line][i][j] = e.target.value; save(); });
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-dxln],#dxrev,#dxnext,#dxredo,#dxtop,#dxsw'); if (!b || !S.dx) return;
+  const b = e.target.closest('[data-dxln],#dxrev,#dxnext,#dxredo,#dxtop,#dxnew,#dxnew2'); if (!b || !S.dx) return;
   const st = S.dx;
   if (b.dataset.dxln) st.line = +b.dataset.dxln;
   else if (b.id === 'dxrev') st.rev[st.line] = true;
   else if (b.id === 'dxnext') { st.line++; st.top = false; }
   else if (b.id === 'dxredo') st.rev[st.line] = false;
   else if (b.id === 'dxtop') st.top = !st.top;
-  else if (b.id === 'dxsw') st.sw = !st.sw;
+  else if (b.id === 'dxnew' || b.id === 'dxnew2') { dxNew((st.n || 0) + 1); save(); SB(); return DXr(); }
   dxAward(); save(); SB(); DXr();
 });
 
