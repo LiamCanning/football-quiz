@@ -201,6 +201,8 @@ footer{color:var(--mut);font-size:14px;padding:24px 0 40px;border-top:1px solid 
 .f5form{position:relative}.f5form .acdd{top:100%;left:0;right:0}
 .txnat{margin:10px 0;padding:10px 12px;border-radius:10px;background:#fef9c3;box-shadow:inset 0 0 0 2px #eab308}.txnat p{margin:0 0 6px;font-size:16px}.txp .nt i{font-style:normal;font-weight:800;font-size:11px}.txp .nt i.t0{color:#1d4ed8}.txp .nt i.t1{color:#b91c1c}
 .f5outs{display:grid;gap:8px;margin-top:12px}.f5out{padding:10px 12px;background:#eef0f4;box-shadow:inset 0 0 0 1px #9aa3b2;border-radius:10px}.f5out.on{box-shadow:inset 0 0 0 2px var(--gold)}.f5out small{display:block;font-weight:800;font-size:15px}.f5out p{margin:4px 0 0;font-size:15px;line-height:1.4}.f5out em{font-style:normal;font-weight:800}
+.cell.fl{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:4px;padding:6px}.cell.fl .c{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.25}.fhs{display:grid;grid-template-columns:1fr 1fr;gap:4px}.cell.fl .fh{font-size:12px;font-weight:800;border-radius:6px;padding:4px 2px;text-align:center;background:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cell.fl .fh.t0{box-shadow:inset 0 0 0 2px var(--t0);color:var(--t0)}.cell.fl .fh.t1{box-shadow:inset 0 0 0 2px var(--t1);color:var(--t1)}.cell.fl .fh.ok.t0{background:var(--t0);color:#fff}.cell.fl .fh.ok.t1{background:var(--t1);color:#fff}.grmsgs{display:grid;gap:6px}.aplab{display:block;font-weight:800;font-size:14px;margin:6px 0 2px}
+.f5lh{margin:14px 0 0;font-size:14px;color:var(--mut)}.f5lh b{color:var(--ink,#111)}
 .f5list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:340px;overflow:auto}.f5list span{font-size:14px;padding:3px 8px;background:#eef0f4}.f5list span.u{opacity:.35;text-decoration:line-through}.f5list span.o b{color:#b91c1c}.f5list span.b b{color:#a34a00}.f5list b{color:var(--gold)}
 .pxhd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:14px 0}.pxhd span{font:800 clamp(30px,7vw,44px)/1 Inter,system-ui,sans-serif}.pxhd b{font:700 16px Inter,system-ui,sans-serif;color:var(--gold)}.pxhd em{flex-basis:100%;font-style:normal;font-size:19px;color:var(--ink)}
 .pxcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pxcol{display:grid;gap:8px;align-content:start}.pxt{display:flex;justify-content:space-between;align-items:baseline;font:800 20px Inter,system-ui,sans-serif}.pxt span{color:var(--gold);font-size:30px}
@@ -272,6 +274,7 @@ header .sb{height:auto;display:grid;grid-template-columns:minmax(0,1fr) auto min
 .team input:focus{box-shadow:inset 0 -2px 0 var(--gold)}.team input:hover:not(:focus){box-shadow:inset 0 -1px 0 #1746d188;cursor:text}.team .ren{flex:none;display:grid;place-items:center;width:26px;height:26px;padding:0;background:#e3e7ee;border:0;color:#1746d1;cursor:pointer;border-radius:4px}.team .ren:hover{background:#111111;color:#ffffff}
 .team .sc{font:800 30px/1 Inter,system-ui,sans-serif;min-width:44px;text-align:center}
 .team.t0 .sc{color:var(--t0)}.team.t1 .sc{color:var(--t1)}
+button.sc{background:none;border:0;padding:0 2px;cursor:pointer;text-decoration:underline dotted 2px;text-underline-offset:5px}
 .team .upn{font:700 14px Inter,sans-serif;color:#ffffff;background:var(--gold);padding:3px 7px;white-space:nowrap;visibility:hidden}
 .team.up .upn{visibility:visible}
 .team.up.t0{box-shadow:inset 0 0 0 2px var(--t0)}.team.up.t1{box-shadow:inset 0 0 0 2px var(--t1)}
@@ -595,11 +598,11 @@ nav a{color:#3d4450}nav a.on{color:#111;box-shadow:inset 0 -4px 0 #facc15}
 </div><div class="sbar"><div class="wrap sb" id="sb"></div></div></header>
 <main id="app"><div class="wrap hero"><h1>Loading the quiz</h1></div></main>
 <div class="wrap"><footer>Transfers, fees, goals, heights and careers from Transfermarkt's open dataset (data to the end of 2025/26; fees as Transfermarkt records them). Club badges from Transfermarkt. Loans are excluded where the data shows the player going back to his old club.</footer></div>
-<script src="data.js?v=261222e"></script>
-<script src="xis.js?v=261222e"></script>
-<script src="games2.js?v=261222e"></script>
-<script src="geo.js?v=261222e"></script>
-<script src="games3.js?v=261222e"></script>
+<script src="data.js?v=261222f"></script>
+<script src="xis.js?v=261222f"></script>
+<script src="games2.js?v=261222f"></script>
+<script src="geo.js?v=261222f"></script>
+<script src="games3.js?v=261222f"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -619,15 +622,22 @@ const CR = D.crest;
 function crest(id, s = 56) {
   const k = CR.i[id];
   if (k == null) {
-    const t = nm(id).replace(/^(FC|AC|AS|SS|SL|SC|CF|CD|RC|1\.)\s+/i, '').split(/\s+/).map(w => w[0]).join('').slice(0, 3);
+    const t = crT(id);
     return `<span class="cr txt" style="width:${s}px;height:${s}px;font-size:${s * .36}px">${esc(t)}</span>`;
   }
   const inner = Math.round(s * .82);
-  return `<span class="cr" style="width:${s}px;height:${s}px"><img src="c/${id}.webp" width="${inner}" height="${inner}" alt="" decoding="async"></span>`;
+  return `<span class="cr" style="width:${s}px;height:${s}px" data-t="${esc(crT(id))}" data-f="${Math.round(s * .36)}"><img src="c/${id}.webp" width="${inner}" height="${inner}" alt="" onerror="crErr(this)"></span>`;
+}
+/* a crest that fails to load is fetched once more, then shows the club's initials: never a blank circle */
+const crT = id => nm(id).replace(/^(FC|AC|AS|SS|SL|SC|CF|CD|RC|1\.)\s+/i, '').split(/\s+/).map(w => w[0]).join('').slice(0, 3);
+function crErr(im) {
+  if (!im.dataset.r) { im.dataset.r = 1; im.src = im.src.split('?')[0] + '?r=' + Date.now(); return; }
+  const sp = im.parentNode; if (!sp) return;
+  sp.classList.add('txt'); sp.style.fontSize = sp.dataset.f + 'px'; sp.textContent = sp.dataset.t;
 }
 function league(code, s = 70) {
   const id = 'lg_' + code.toLowerCase();
-  return `<span class="lgplate"><img src="c/${id}.webp" width="${s}" height="${s}" alt="" decoding="async"></span>`;
+  return `<span class="lgplate"><img src="c/${id}.webp" width="${s}" height="${s}" alt=""></span>`;
 }
 const POS = {'Centre-Forward':'Striker','Second Striker':'Second striker','Left Winger':'Left winger','Right Winger':'Right winger','Attacking Midfield':'Attacking midfielder','Central Midfield':'Central midfielder','Defensive Midfield':'Defensive midfielder','Left Midfield':'Left midfielder','Right Midfield':'Right midfielder','Centre-Back':'Centre-back','Left-Back':'Left-back','Right-Back':'Right-back','Goalkeeper':'Goalkeeper','Attack':'Forward','Midfield':'Midfielder','Defender':'Defender'};
 const pos = p => POS[p] || p || 'Unknown';
@@ -694,6 +704,9 @@ function deal(k) {
     for (let j = 0; hand.length < n && j < n * 5; j++) { const t = by[pat[j % 5]]; if (t?.length) hand.push(t.shift()); }
     hand = shuffle([...hand, ...pool.filter(i => !hand.includes(i)).slice(0, n - hand.length)]);
   }
+  /* pinned questions (2026: most-streamed song, highest-grossing film) are in every hand */
+  const pin = ix.filter(i => G2[k][i].pin);
+  if (pin.length) hand = shuffle([...pin, ...hand.filter(i => !pin.includes(i)).slice(0, n - pin.length)]);
   S.used[k] = [...(S.used[k] || []), ...hand]; (S.deck ??= {})[k] = [...hand, ...calc];
 }
 const qzType = x => Array.isArray(x) ? 'q' : x.calc ? 'calc' : x.k || 'q';
@@ -727,7 +740,7 @@ const AP = {cur: null, undo: null};
 let resetArm = 0, newArm = 0;
 function SB() {
   const t = T(), l = t.hist[t.hist.length - 1];
-  const team = i => `<div class="team t${i} ${t.turn === i ? 'up' : ''}"><input data-tn="${i}" value="${esc(t.names[i])}" aria-label="Team ${i + 1} name" maxlength="24" title="Tap to rename"><button class="ren" type="button" data-ren="${i}" aria-label="Rename team ${i + 1}" title="Rename"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></button><span class="upn">To play</span><b class="sc">${t.score[i]}</b></div>`;
+  const team = i => `<div class="team t${i} ${t.turn === i ? 'up' : ''}"><input data-tn="${i}" value="${esc(t.names[i])}" aria-label="Team ${i + 1} name" maxlength="24" title="Tap to rename"><button class="ren" type="button" data-ren="${i}" aria-label="Rename team ${i + 1}" title="Rename"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></button><span class="upn">To play</span><button class="sc" type="button" data-sc="${i}" title="Tap to change the score" aria-label="${esc(t.names[i])} score ${t.score[i]}, tap to change">${t.score[i]}</button></div>`;
   $('#sb').innerHTML = `${team(0)}<div class="sbmid"><div class="chips"><button class="chip" id="sbs">Swap turn</button><button class="chip" id="sbu" ${l ? '' : 'disabled'}>Undo</button><button class="chip" id="sbr">${resetArm ? 'Sure?' : 'Reset'}</button><button class="chip ${sheetOpen ? 'on' : ''}" id="sbsh">Scores</button><button class="chip ${newArm ? 'on' : ''}" id="sbn">${newArm ? 'Sure?' : 'New quiz'}</button></div><div class="last">${l ? `Last: ${l.team >= 0 ? `${esc(t.names[l.team])} ${l.pts >= 0 ? '+' : ''}${hp(l)}${jx(l) > 1 ? ' (joker)' : ''}` : 'no points'}, ${esc(l.label)}${l.ans ? ` (${esc(l.ans)})` : ''}` : '<span class="hint0">Tap a team name to rename it</span>'}</div></div>${team(1)}`;
   fitNames(); SH();
 }
@@ -749,6 +762,11 @@ function sbClick(e) {
   if (b.dataset.ren != null) { const f = $(`#sb [data-tn="${b.dataset.ren}"]`); f.focus(); f.select(); return; }
   if (b.id === 'sbs') { t.turn = 1 - t.turn; save(); SB(); AP.cur?.rerender(); }
   else if (b.id === 'sbsh') { sheetOpen = !sheetOpen; SB(); }
+  else if (b.dataset.sc != null) {
+    const i = +b.dataset.sc, v = prompt(`Set ${t.names[i]}'s score`, t.score[i]); if (v == null) return;
+    const n = parseInt(String(v).trim(), 10); if (!Number.isFinite(n) || n === t.score[i]) return;
+    const d = n - t.score[i]; t.hist.push({team: i, pts: d, label: 'Adjustment', ans: `Score set to ${n} (${d > 0 ? '+' : ''}${d})`}); save(); SB();
+  }
   else if (b.dataset.adj) { const [i, d] = b.dataset.adj.split(',').map(Number); t.score[i] += d; t.hist.push({team: i, pts: d, label: 'Adjustment', ans: d > 0 ? 'Bonus' : 'Penalty'}); save(); SB(); }
   else if (b.id === 'sbu') { const l = t.hist.pop(); if (l && l.team >= 0) t.score[l.team] -= l.pts; AP.undo = null; save(); SB(); AP.cur?.rerender(); }
   else if (b.id === 'sbn') {
@@ -1055,7 +1073,8 @@ function WHOg() {
 function WHOpool() { return D.who.map((w, i) => i).filter(i => D.who[i][7] >= WT[S.who.tier][1] && D.who[i][9]); }
 /* career rows come from the Wikipedia infobox (w[10] = [[years, club, loan]]); crest when the club name is known */
 const CRN = (() => { const m = {}; for (const id in D.names) m[norm(D.names[id])] ??= id; return m; })();
-const crestN = (n, s) => { const id = CRN[norm(n)]; return id ? crest(id, s) : `<span class="cr txt" style="width:${s}px;height:${s}px;font-size:${s * .36}px">${esc(n.split(/\s+/).map(x => x[0]).join('').slice(0, 3))}</span>`; };
+const CRA = (() => { const m = {}, a = {"Jong Ajax":"610","Jong PSV":"383","Real Madrid Castilla":"418","Atlético Paranaense":"679","Manchester United":"985","Derby County":"22","Malmö FF":"496","Inter Milan":"46","West Ham United":"379","Manchester City":"281","Groningen":"202","VfB Stuttgart":"79","VfL Wolfsburg":"82","Sevilla":"368","Atlético Madrid":"13","Sporting CP":"336","Anderlecht":"58","Hamburger SV":"41","Bahia":"10010","Inter Miami":"69261","Schalke 04":"33","Boulogne":"7042","Metz":"347","Sevilla Atlético":"8519","Tottenham Hotspur":"148","Milan":"5","Bayer Leverkusen":"15","FC Basel":"26","Orlando City":"45604","Melbourne Victory":"7006","Estrela da Amadora":"2431","Zenit Saint Petersburg":"964","Borussia Dortmund":"16","Borussia Mönchengladbach":"18","Celta":"940","İstanbul Başakşehir":"6890","Athletico Paranaense":"679","Chicago Fire":"432","Los Angeles FC":"51828","CF Montréal":"4078","Twente":"317","Red Star Belgrade":"159","Al-Duhail":"26091","Western Sydney Wanderers":"36100","Sharjah":"13613","Valladolid":"366","Atlético Mineiro":"330","Wolverhampton Wanderers":"543","Leicester City":"1003","TSG Hoffenheim":"533","Danubio":"1306","Palermo":"458","Newcastle United":"762","Cardiff City":"603","Nottingham Forest":"703","Pumas UNAM":"7633","Shakhtar Donetsk":"660","1. FC Nürnberg":"4","Cerro":"1214","Osasuna":"331","Vancouver Whitecaps":"6321","Queens Park Rangers":"1039","Coventry City":"990","América de Cali":"2352","Al-Arabi":"1230","Chiapas":"4774","Guangzhou Evergrande":"10948","Rennes":"273","PSV Eindhoven":"383","Eintracht Frankfurt":"24","ChievoVerona":"862","Deportivo Maldonado":"18075","Málaga":"1084","Betis":"150","Minnesota United":"56089","Atlético Nacional":"8172","Shrewsbury Town":"3054","Swansea City":"2288","Oriente Petrolero":"6985","Neom":"34911","Sheffield United":"350","Northampton Town":"1302","West Bromwich Albion":"984","Siena":"1387","Rapid Wien":"170","RB Leipzig":"23826","Red Bull Salzburg":"409","Sheffield Wednesday":"1035","Rotherham United":"1194","Almería":"3302","Cádiz":"2687","Bolton Wanderers":"355","Olimpija Ljubljana":"4772","União de Leiria":"2639","SC Freiburg":"60","Al Duhail":"26091","Leganés":"1244","Alfreton Town":"3721","Bradford City":"1027","Preston North End":"466","Leeds United":"399","Norwich City":"1123","Birmingham City":"337","Brighton & Hove Albion":"1237","Lommel United":"5026","Westerlo":"968","Charlotte FC":"78435","Lokomotiv Moscow":"932","Lokomotiva":"11194","Le Havre":"738","Lorient":"1158","Zürich":"260","Nantes":"995","Chievo":"862","Empoli":"749","Auxerre":"290","AlbinoLeffe":"4541","FC Augsburg":"167","San Jose Earthquakes":"218","Quimper":"23375","Basconia":"6665","Athletic Bilbao":"621","Mallorca":"237","Wigan Athletic":"1071","Paços de Ferreira":"2995","Maribor":"790","Sanfrecce Hiroshima":"2697","Nancy":"1159","Bastia":"595","Fortuna Düsseldorf":"38","Toronto FC":"11141","Elche":"1531","Sion":"321","Milton Keynes Dons":"991","Wydad":"6603","Mainz 05":"39","Umm Salal":"10920","Vitória SC":"2420","Fátima":"6987","Charlton Athletic":"358","Blackburn Rovers":"164","Amiens":"1416","Ipswich Town":"677","Atlanta United":"51663","Dordrecht":"1455","New York City FC":"40058","Slavia Prague":"62","Columbus Crew":"813","Vushtrria":"28476","Aberdeen":"370","Horoya":"8474","Istres":"2580","Huddersfield Town":"1110","Strasbourg":"667","San Diego FC":"114977","Sochaux":"750","Sparta Rotterdam":"468","AZ":"1090","IF Brommapojkarna":"1092","Servette":"61","Peterborough United":"1072","Angers":"1420","Orléans":"10868","Liefering":"37024","Vitesse Arnhem":"499","Granada":"16795","Tours":"3161","NEC":"467","AFC Bournemouth":"989","América Mineiro":"2863","Reims":"1421","Châteauroux":"1175","Ajaccio":"1147","Defensor Sporting":"2619","Yokohama F. Marinos":"3828","Volendam":"724","Molde":"687","Defensa y Justicia":"2402","Vancouver Whitecaps FC":"6321","Spezia":"3522","Celta Vigo":"940","Avaí":"2035","FC St. Pauli":"35","Valenciennes":"1423","Luton Town":"1031","Fénix":"3829","Wycombe Wanderers":"2805","Barranquilla":"18127","Newell's Old Boys":"1286","Jeonbuk Hyundai Motors":"6502","Doncaster Rovers":"2454","Kawasaki Frontale":"9598","Audax":"6363","Mirandés":"13222","Welling United":"7454","Maidenhead United":"7123","Cruz Azul":"3711","Vitória de Guimarães":"2420","NAC":"132","Hammarby IF":"1059","Coritiba":"776","Independiente del Valle":"19309","Talleres":"3938","Las Palmas":"472","Beerschot":"41274","Vejle Boldklub":"443","Hércules":"7971","Majestic FC":"87091","Paris Saint-Germain":"583","Eibar":"1533","Brest":"3911","Deportivo A Coruña":"897","Deportivo La Coruña":"897","Caen":"1162","Bordeaux":"40","Estudiantes":"288","Mechelen":"354","Kortrijk":"601","Charleroi":"172","Vitória Guimarães":"2420","Oviedo":"2497","Rijeka":"144","Lyngby":"369","Laval":"1080","Beijing Guoan":"3176","Anzhi Makhachkala":"2700","Pyunik":"10301","Žilina":"1443","UNAM":"7633","Gimnàstic":"17419","Instituto":"1829","Molde 2":"687","Bryne 2":"1057","Strømsgodset 2":"2817","Strømsgodset 3":"2817","Shanghai Shenhua":"3183","Jong Volendam":"724","Jong Twente":"317","Jong AZ":"1090","Lokomotiva Zagreb":"11194","Košice":"779","Londrina":"1693","Hereford United":"3064","Shanghai Port":"27190","Shanghai SIPG":"27190"}; for (const k in a) m[norm(k)] = a[k]; return m; })();
+const crestN = (n, s) => { const k = norm(String(n).replace(/<br\s*\/?>/gi, ' ')), id = CRN[k] || CRA[k]; return id ? crest(id, s) : `<span class="cr txt" style="width:${s}px;height:${s}px;font-size:${s * .36}px">${esc(n.split(/\s+/).map(x => x[0]).join('').slice(0, 3))}</span>`; };
 function WHOclues(w, k) {
   const [name, p, yob, nat, ht, foot, caps, mv, car, debut, cv] = w;
   const cl = [...new Set(car)], one = cl[k % cl.length];
@@ -1155,13 +1174,18 @@ function GRnew() {
   for (let t = 0; t < 5000; t++) {
     const sh = shuffle(pool), rows = sh.slice(0, 3), cols = [];
     for (const c of sh.slice(3)) { if (rows.every(r => pair(r, c))) cols.push(c); if (cols.length === 3) break; }
-    if (cols.length === 3) { apSkip(); S.gr = {...S.gr, rows, cols, open: [], won: {}, sel: null, rev: false, msg: null}; save(); return GRr(true); }
+    if (cols.length === 3) { apSkip(); const mode = S.gr.rows ? (S.gr.mode === 'full' ? 'xo' : 'full') : (S.gr.mode || 'xo'); S.gr = {...S.gr, rows, cols, mode, open: [], won: {}, sel: null, rev: false, msg: null}; save(); return GRr(true); }
   }
 }
 /* noughts and crosses: the team to answer names a player for a free square; right claims it in their colour,
    three in a row (across, down or diagonal) adds a bonus. Ownership lives in the score history, so Undo frees a square. */
 const GRL = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]], GRB = 1;
 const gp = tot => tot <= 5 ? 3 : tot <= 15 ? 2 : 1;
+/* the first tot names on a square are the modern ones (born 1960 on) and match on surname alone; older names need the full name */
+const gHit = (g, names, tot) => names.find((n, i) => i < tot ? match(g, n) : norm(g).includes(' ') && match(g, n));
+const GRM = {xo: ['Noughts and crosses', 'claim squares, three in a row scores a bonus'], full: ['Full grid', 'both teams answer every square']};
+/* full grid: each team fills its own copy of the grid; a player can be used once per team */
+function grFull(pre) { const f = [{}, {}]; T().hist.forEach(h => { const m = String(h.key || '').match(/f([01])c(\d)$/); if (m && h.key.startsWith(pre + 'f')) f[+m[1]][+m[2]] = {n: h.ans, pts: h.pts}; }); return f; }
 function grOwn() {
   const st = S.gr, pre = K('gr' + st.rows.join('.') + 'x' + st.cols.join('.')), own = {}, t = T();
   t.hist.forEach(h => { const m = String(h.key || '').startsWith(pre + 'c') && String(h.key).slice(pre.length + 1); if (m !== false && h.team >= 0) own[+m] = {t: h.team, n: h.ans, pts: h.pts}; });
@@ -1173,10 +1197,12 @@ function grOwn() {
 function GRr(anim) {
   const st = S.gr;
   AP.cur = {key: 'grid', answers: [], rerender: () => GRr()};
-  let h = `<div class="bar"><div class="chips">${GT.map((t, i) => `<button class="chip ${st.tier === i ? 'on' : ''}" data-tier="${i}">${t[0]}</button>`).join('')}</div><span class="muted small">Noughts and crosses: claim squares, three in a row scores a bonus</span></div>`;
+  st.mode ??= 'xo';
+  let h = `<div class="bar"><div class="chips">${GT.map((t, i) => `<button class="chip ${st.tier === i ? 'on' : ''}" data-tier="${i}">${t[0]}</button>`).join('')}</div><div class="chips">${Object.keys(GRM).map(m => `<button class="chip ${st.mode === m ? 'on' : ''}" data-grm="${m}">${GRM[m][0]}</button>`).join('')}</div><span class="muted small">${GRM[st.mode][0]}: ${GRM[st.mode][1]}. New grid swaps the mode.</span></div>`;
   if (!st.rows) {
-    h += `<div class="cut glow stage empty"><h2>Three by three</h2><p>Teams take turns to name a player who played for the club on a square's row and the club on its column. Right claims the square. Three in a row, across, down or diagonal, scores ${GRB} bonus point.</p><button class="btn big" id="go">Generate a grid</button></div>`;
-  } else {
+    h += `<div class="cut glow stage empty"><h2>Three by three</h2><p>Grids alternate. <b>Noughts and crosses:</b> teams take turns to name a player who played for the club on a square's row and the club on its column. Right claims the square. Three in a row, across, down or diagonal, scores ${GRB} bonus point. <b>Full grid:</b> both teams answer every square on their own copy of the grid.</p><button class="btn big" id="go">Generate a grid</button></div>`;
+  } else if (st.mode === 'full') h += GRfull(st);
+  else {
     const t = T(), tn = t.names, {pre, own, lines} = grOwn(), inLine = new Set(GRL.flatMap((l, i) => lines[i] >= 0 ? l : []));
     const cellInfo = k => { const r = st.rows[Math.floor(k / 3)], c = st.cols[k % 3], p = pair(r, c); return {r, c, tot: p[p.length - 1], names: p.slice(0, -1)}; };
     const turn = t.turn, sq = [0, 1].map(i => Object.values(own).filter(o => o.t === i)), bon = [0, 1].map(i => lines.filter(x => x === i).length);
@@ -1192,7 +1218,7 @@ function GRr(anim) {
     const cell = (k) => {
       const {tot, names} = cellInfo(k), o = own[k];
       if (o) return `<div class="cell open w${o.t} ${inLine.has(k) ? 'ln' : ''}"><span class="won">${esc(tn[o.t])} +${o.pts}</span><b class="grp">${esc(o.n)}</b></div>`;
-      if (st.rev) return `<div class="cell open"><ul>${names.map(n => `<li>${esc(n)}</li>`).join('')}${tot > names.length ? `<li class="muted">+${tot - names.length} more</li>` : ''}</ul></div>`;
+      if (st.rev) return grRevCell(names);
       return `<button class="cell ${st.sel === k ? 'sel' : ''}" data-cell="${k}"><span class="q">?</span><span class="c">${tot} answers, ${gp(tot)} pt${gp(tot) > 1 ? 's' : ''}</span></button>`;
     };
     h += `<div class="cut glow stage ${anim ? 'pop' : ''}">
@@ -1201,19 +1227,21 @@ function GRr(anim) {
      ${st.rows.map((r, i) => `<div class="ghd">${crest(r, 64)}${esc(nm(r))}</div>${[0, 1, 2].map(j => cell(i * 3 + j)).join('')}`).join('')}</div>
      ${msg}${panel || (Object.keys(own).length < 9 ? `<p class="grtip"><b class="t${turn}">${esc(tn[turn])}</b> to pick a free square.</p>` : '')}</div>
      <div class="bar"><span class="muted small">Fewer possible answers, more points. A player can only be used once. Three in a row: +${GRB}.</span><div class="chips"><button class="btn ghost" id="all">${st.rev ? 'Hide answers' : 'Reveal all'}</button><button class="btn" id="go">New grid</button></div></div>
-     <details class="host"><summary>Host answers for every square</summary><table>${[...Array(9).keys()].map(k => { const {r, c, tot, names} = cellInfo(k); return `<tr><td style="width:34%"><b>${esc(nm(r))}</b> and <b>${esc(nm(c))}</b><br><span class="muted">${tot} answers, ${gp(tot)} pts</span></td><td>${names.map(esc).join(', ')}${tot > names.length ? ` <span class="muted">+${tot - names.length} more</span>` : ''}</td></tr>`; }).join('')}</table></details>`;
+     ${grHost(cellInfo)}`;
   }
   $('#body').innerHTML = h;
   $('#body').onclick = e => {
     const b = e.target.closest('button'); if (!b || (b.type === 'submit' && b.closest('form'))) return;
     const t = T();
     if (b.dataset.tier) { st.tier = +b.dataset.tier; save(); GRr(); }
+    else if (b.dataset.grm) { st.mode = b.dataset.grm; st.sel = null; st.msg = null; save(); GRr(); }
+    else if (b.dataset.gracc != null) { const x = st.msg?.res?.[+b.dataset.gracc]; if (x) grFullClaim(x.t, x.k, x.acc, true); }
     else if (b.id === 'go') { st.msg = null; GRnew(); }
     else if (b.id === 'all') { st.rev = !st.rev; save(); GRr(); }
     else if (b.dataset.grt) { t.turn = +b.dataset.grt; save(); SB(); GRr(); $('#gri')?.focus(); }
     else if (b.id === 'grpass') { st.msg = {t: t.turn, ok: false, h: `<b>${esc(t.names[t.turn])}</b> passed. Over to ${esc(t.names[1 - t.turn])}.`}; t.turn = 1 - t.turn; st.sel = null; save(); SB(); GRr(); }
     else if (b.id === 'gracc') grClaim(st.msg.t, st.msg.k, st.msg.acc, true);
-    else if (b.dataset.cell) { st.sel = +b.dataset.cell; save(); GRr(); $('#gri')?.focus({preventScroll: true}); }
+    else if (b.dataset.cell) { st.sel = +b.dataset.cell; if (st.mode === 'full') st.msg = null; save(); GRr(); ($('#gri') || $('#gri0') || $('#gri1'))?.focus({preventScroll: true}); }
   };
 }
 function grClaim(team, k, name, accepted) {
@@ -1227,15 +1255,66 @@ function grClaim(team, k, name, accepted) {
 document.addEventListener('submit', e => {
   if (!e.target.matches('[data-grf]')) return;
   e.preventDefault(); acHide();
+  if (S.gr.mode === 'full') return grFullMark();
   const st = S.gr, t = T(), g = ($('#gri')?.value || '').trim(), k = st.sel; if (!g || k == null) return;
   const {own} = grOwn(), r = st.rows[Math.floor(k / 3)], c = st.cols[k % 3], p = pair(r, c), names = p.slice(0, -1), tot = p[p.length - 1], team = t.turn;
-  const hit = names.find(n => match(g, n));
+  const hit = gHit(g, names, tot);
   const used = Object.values(own).find(o => match(g, o.n) || (hit && norm(o.n) === norm(hit)));
   if (used) { st.msg = {t: team, ok: false, h: `${esc(used.n)} is already on the grid. ${esc(t.names[team])}, try someone else.`}; save(); return GRr(); }
   if (hit) return grClaim(team, k, hit);
-  st.msg = {t: team, ok: false, k, acc: g, h: `<b>${esc(t.names[team])}</b>: "${esc(g)}" is ${tot > names.length ? 'not on our list of the best-known ' + names.length + ' (' + tot + ' played for both)' : 'wrong'} for ${esc(nm(r))} and ${esc(nm(c))}. Over to ${esc(t.names[1 - team])}.`};
+  st.msg = {t: team, ok: false, k, acc: g, h: `<b>${esc(t.names[team])}</b>: "${esc(g)}" is wrong for ${esc(nm(r))} and ${esc(nm(c))}. Over to ${esc(t.names[1 - team])}.`};
   t.turn = 1 - team; save(); SB(); GRr();
 });
+
+function grRevCell(names) { return `<div class="cell open"><ul>${names.slice(0, 8).map(n => `<li>${esc(n)}</li>`).join('')}${names.length > 8 ? `<li class="muted">+${names.length - 8} more</li>` : ''}</ul></div>`; }
+function grHost(cellInfo) {
+  return `<details class="host"><summary>Host answers for every square</summary><table>${[...Array(9).keys()].map(k => { const {r, c, tot, names} = cellInfo(k), old = names.slice(tot);
+    return `<tr><td style="width:34%"><b>${esc(nm(r))}</b> and <b>${esc(nm(c))}</b><br><span class="muted">${tot} answers, ${gp(tot)} pts</span></td><td>${names.slice(0, tot).map(esc).join(', ')}${old.length ? `<br><span class="muted">Also right (older): ${old.map(esc).join(', ')}</span>` : ''}</td></tr>`; }).join('')}</table></details>`;
+}
+function GRfull(st) {
+  const t = T(), tn = t.names, pre = K('gr' + st.rows.join('.') + 'x' + st.cols.join('.')), f = grFull(pre);
+  const cellInfo = k => { const r = st.rows[Math.floor(k / 3)], c = st.cols[k % 3], p = pair(r, c); return {r, c, tot: p[p.length - 1], names: p.slice(0, -1)}; };
+  let panel = '';
+  if (st.sel != null) {
+    const {r, c, tot} = cellInfo(st.sel), todo = [0, 1].filter(i => !f[i][st.sel]);
+    panel = `<form class="grpanel" data-grf><div class="grsq">${crest(r, 34)}<span>${esc(nm(r))}</span><b>and</b>${crest(c, 34)}<span>${esc(nm(c))}</span><em>${gp(tot)} pt${gp(tot) > 1 ? 's' : ''}</em></div>
+      ${todo.map(i => `<div class="apc t${i}"><label class="aplab">${esc(tn[i])}</label><input class="inp api" id="gri${i}" data-ac autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="${esc(tn[i])}'s player" aria-label="${esc(tn[i])} player"></div>`).join('')}
+      ${todo.length ? `<div class="aprow"><button class="btn" type="submit">Mark answers</button></div>` : `<p class="muted">Both teams have this square. Pick another.</p>`}</form>`;
+  }
+  const msg = st.msg?.res ? `<div class="grmsgs">${st.msg.res.map((x, j) => `<div class="grmsg ${x.ok ? 'ok' : 'no'} t${x.t}">${x.h}${!x.ok && x.acc && !f[x.t][x.k] ? ` <button class="aplink" type="button" data-gracc="${j}">Accept it</button>` : ''}</div>`).join('')}</div>` : '';
+  const cell = k => {
+    const {tot, names} = cellInfo(k);
+    if (st.rev) return grRevCell(names);
+    return `<button class="cell fl ${st.sel === k ? 'sel' : ''}" data-cell="${k}" aria-label="${tot} answers, ${gp(tot)} points"><span class="c">${tot} answers<br>${gp(tot)} pt${gp(tot) > 1 ? 's' : ''}</span><span class="fhs">${[0, 1].map(i => `<span class="fh t${i} ${f[i][k] ? 'ok' : ''}" title="${esc(tn[i])}">${f[i][k] ? '+' + f[i][k].pts : '?'}</span>`).join('')}</span></button>`;
+  };
+  const sc = [0, 1].map(i => Object.values(f[i]));
+  return `<div class="cut glow stage">
+   <div class="grscore">${[0, 1].map(i => `<div class="t${i}"><b>${esc(tn[i])}</b><span>${sc[i].length} of 9</span><em>${sc[i].reduce((a, o) => a + o.pts, 0)} pts</em></div>`).join('')}</div>
+   <div class="gwrap"><div></div>${st.cols.map(c => `<div class="ghd">${crest(c, 64)}${esc(nm(c))}</div>`).join('')}
+   ${st.rows.map((r, i) => `<div class="ghd">${crest(r, 64)}${esc(nm(r))}</div>${[0, 1, 2].map(j => cell(i * 3 + j)).join('')}`).join('')}</div>
+   ${msg}${panel || `<p class="grtip">Pick a square: both teams answer it.</p>`}</div>
+   <div class="bar"><span class="muted small">Fewer possible answers, more points. Each team can use a player once.</span><div class="chips"><button class="btn ghost" id="all">${st.rev ? 'Hide answers' : 'Reveal all'}</button><button class="btn" id="go">New grid</button></div></div>
+   ${grHost(cellInfo)}`;
+}
+function grFullClaim(team, k, name, accepted) {
+  const st = S.gr, t = T(), pre = K('gr' + st.rows.join('.') + 'x' + st.cols.join('.')), r = st.rows[Math.floor(k / 3)], c = st.cols[k % 3], p = pair(r, c), pts = gp(p[p.length - 1]);
+  t.hist.push({team, pts, label: 'Club Grid', ans: name, key: pre + 'f' + team + 'c' + k});
+  const x = st.msg?.res?.find(x => x.t === team && x.k === k); if (x) { x.ok = true; x.h = `<b>${esc(t.names[team])}</b> ${accepted ? 'given' : 'right'}: ${esc(name)}, +${pts}`; }
+  save(); SB(); GRr();
+}
+function grFullMark() {
+  const st = S.gr, t = T(), k = st.sel; if (k == null) return;
+  const pre = K('gr' + st.rows.join('.') + 'x' + st.cols.join('.')), f = grFull(pre), r = st.rows[Math.floor(k / 3)], c = st.cols[k % 3], p = pair(r, c), names = p.slice(0, -1), tot = p[p.length - 1], pts = gp(tot), res = [];
+  [0, 1].forEach(i => {
+    if (f[i][k]) return; const g = ($('#gri' + i)?.value || '').trim(); if (!g) return;
+    const hit = gHit(g, names, tot), used = Object.entries(f[i]).find(([kk, o]) => +kk !== k && (match(g, o.n) || (hit && norm(o.n) === norm(hit))));
+    if (used) res.push({t: i, k, ok: false, h: `<b>${esc(t.names[i])}</b>: ${esc(used[1].n)} is already on your grid. Try someone else.`});
+    else if (hit) { t.hist.push({team: i, pts, label: 'Club Grid', ans: hit, key: pre + 'f' + i + 'c' + k}); res.push({t: i, k, ok: true, h: `<b>${esc(t.names[i])}</b> right: ${esc(hit)}, +${pts}`}); }
+    else res.push({t: i, k, ok: false, acc: g, h: `<b>${esc(t.names[i])}</b>: "${esc(g)}" is wrong for ${esc(nm(r))} and ${esc(nm(c))}.`});
+  });
+  if (!res.length) return;
+  st.msg = {res}; save(); SB(); GRr();
+}
 
 /* ---------- Season XI ---------- */
 const XC = ['Nationality', 'Height', 'Age'];
@@ -1679,6 +1758,8 @@ function start(d) {
 
 /* ---------- Football 501 ---------- */
 const F5BOGEY = [163, 166, 169, 172, 173, 175, 176, 178, 179], F5LEGS = 5;
+/* checkout window: 0 to -10, wider when the list has no small numbers (Spain caps start at 20), so every score can still be finished */
+const f5W = cat => Math.max(10, Math.min(...cat.p.map(x => x[1])));
 function f5New() {
   const names = S.f5n || ['Team A', 'Team B'];
   const cats = shuffle(G3.f501.map((c, i) => i)).slice(0, F5LEGS);
@@ -1692,12 +1773,12 @@ function F5r(msg) {
     $('#body').innerHTML = `<div class="cut glow stage pop"><div class="qhd"><span class="tag2">Who is playing?</span><span class="muted small">2 to 4 players or teams. Host can join in.</span></div>
     <div class="f5set">${nm.map((n, i) => `<div class="f5in"><input class="inp" data-f5n="${i}" value="${esc(n)}" maxlength="18">${nm.length > 2 ? `<button class="btn ghost sm" data-f5x="${i}" type="button">Remove</button>` : ''}</div>`).join('')}</div>
     <div class="aprow">${nm.length < 4 ? `<button class="btn ghost" id="f5add" type="button">Add a player</button>` : ''}<button class="btn gold" id="f5go" type="button">Start: ${F5LEGS} legs</button></div>
-    <p class="muted small" style="margin-top:14px">Start on 501 (two-club and smaller categories start on 301). Name a player from the category: his number comes off your score. Over 180 or a bogey number (${F5BOGEY.join(', ')}) scores nothing. Finish between 0 and -10 to win the leg. Go below -10 and you bust: no score.</p></div>`;
+    <p class="muted small" style="margin-top:14px">Start on 501 (two-club and smaller categories start on 301). Name a player from the category: his number comes off your score. Over 180 or a bogey number (${F5BOGEY.join(', ')}) scores nothing. Finish between 0 and -10 to win the leg (wider when the list has no small numbers, shown on the leg). Go past it and you bust: no score.</p></div>`;
     return;
   }
   const L = st.legs[st.leg], cat = G3.f501[L.c];
   let h = `<div class="bar"><div class="chips">${st.legs.map((l, i) => `<button class="chip ${i === st.leg ? 'on' : ''} ${l.win >= 0 ? 'dn' : ''}" data-f5l="${i}">Leg ${i + 1}</button>`).join('')}</div><button class="btn ghost sm" id="f5setup" type="button">Players</button></div>`;
-  h += `<div class="cut glow stage pop"><div class="qhd"><span class="tag2">Leg ${st.leg + 1} of ${F5LEGS}: ${cat.t || 501}</span><span class="muted small">Max 180. Bogeys score 0. Finish 0 to -10.</span></div><div class="qtext f5cat">${esc(cat.q)}</div>`;
+  h += `<div class="cut glow stage pop"><div class="qhd"><span class="tag2">Leg ${st.leg + 1} of ${F5LEGS}: ${cat.t || 501}</span><span class="muted small">Max 180. Bogeys score 0. Finish 0 to -${f5W(cat)}.</span></div><div class="qtext f5cat">${esc(cat.q)}</div>`;
   h += `<div class="f5sc n${nm.length}">${nm.map((n, i) => `<div class="f5p ${L.win < 0 && L.turn === i ? 'on' : ''} ${L.win === i ? 'won' : ''}"><small>${esc(n)}</small><b>${L.rem[i]}</b>${L.win === i ? '<i>Wins the leg</i>' : L.win < 0 && L.turn === i ? '<i>To throw</i>' : '<i>&nbsp;</i>'}</div>`).join('')}</div>`;
   if (msg) h += `<div class="f5msg ${msg.k}">${msg.t}</div>`;
   if (L.win < 0) h += `<form class="f5form" id="f5f" autocomplete="off"><input class="inp" id="f5g" data-ac spellcheck="false" placeholder="${esc(nm[L.turn])}: name a player" autocapitalize="words"><button class="btn gold" type="submit">Throw</button><button class="btn ghost" type="button" id="f5miss">Miss</button></form>`;
@@ -1705,7 +1786,14 @@ function F5r(msg) {
   if (L.log.length) h += `<ol class="f5log">${L.log.slice().reverse().map(x => `<li><b>${esc(nm[x.p])}</b><span>${esc(x.n)}</span><em class="${x.k}">${x.s}</em></li>`).join('')}</ol>`;
   h += `<button class="btn ghost sm" id="f5board" type="button" style="margin-top:12px">${st.board ? 'Hide the list' : 'Host: list and checkouts'}</button>`;
   if (st.board && L.win < 0) h += f5Outs(L, cat, nm);
-  if (st.board) h += `<div class="f5list">${cat.p.map(r => `<span class="${L.used.includes(r[0]) ? 'u' : ''} ${r[1] > 180 ? 'o' : F5BOGEY.includes(r[1]) ? 'b' : ''}">${esc(r[0])} <b>${r[1]}</b></span>`).join('')}</div><p class="muted small">${esc(G3.f501asof)}</p>`;
+  if (st.board) {
+    /* only real three-dart scores count: 1-180, minus the nine impossible ones */
+    const real = v => v >= 1 && v <= 180 && !F5BOGEY.includes(v), chip = r => `<span class="${L.used.includes(r[0]) ? 'u' : ''} ${r[1] > 180 ? 'o' : F5BOGEY.includes(r[1]) ? 'b' : ''}">${esc(r[0])} <b>${r[1]}</b></span>`;
+    const yes = cat.p.filter(r => real(r[1])), no = cat.p.filter(r => !real(r[1]));
+    h += `<p class="f5lh"><b>Scores</b> (real darts scores, 1 to 180)</p><div class="f5list">${yes.map(chip).join('')}</div>`;
+    if (no.length) h += `<p class="f5lh"><b>Score nothing</b>: over 180, or a number three darts cannot make (${F5BOGEY.join(', ')})</p><div class="f5list">${no.map(chip).join('')}</div>`;
+    h += `<p class="muted small">${esc(G3.f501asof)}</p>`;
+  }
   h += `</div>`;
   $('#body').innerHTML = h;
   if (L.win < 0) $('#f5g')?.focus();
@@ -1713,10 +1801,10 @@ function F5r(msg) {
 function f5Outs(L, cat, nm) {
   const rows = nm.map((n, i) => {
     const r = L.rem[i]; if (r > 190) return '';
-    const ok = cat.p.filter(x => !L.used.includes(x[0]) && x[1] <= 180 && !F5BOGEY.includes(x[1]) && x[1] >= r && x[1] <= r + 10).sort((a, b) => a[1] - b[1]);
+    const ok = cat.p.filter(x => !L.used.includes(x[0]) && x[1] <= 180 && !F5BOGEY.includes(x[1]) && x[1] >= r && x[1] <= r + f5W(cat)).sort((a, b) => a[1] - b[1]);
     const ex = ok.filter(x => x[1] === r), near = ok.filter(x => x[1] !== r);
     const li = a => a.slice(0, 8).map(x => `${esc(x[0])} <b>${x[1]}</b>`).join(', ') + (a.length > 8 ? ` and ${a.length - 8} more` : '');
-    return `<div class="f5out ${i === L.turn ? 'on' : ''}"><small>${esc(n)} on ${r}</small>${ex.length ? `<p><em>Exact:</em> ${li(ex)}</p>` : '<p><em>Exact:</em> nobody left on ' + r + '</p>'}${near.length ? `<p><em>Also finishes (${r} to ${r + 10}):</em> ${li(near)}</p>` : ''}</div>`;
+    return `<div class="f5out ${i === L.turn ? 'on' : ''}"><small>${esc(n)} on ${r}</small>${ex.length ? `<p><em>Exact:</em> ${li(ex)}</p>` : '<p><em>Exact:</em> nobody left on ' + r + '</p>'}${near.length ? `<p><em>Also finishes (${r} to ${r + f5W(cat)}):</em> ${li(near)}</p>` : ''}</div>`;
   }).join('');
   return rows ? `<div class="f5outs"><span class="tag2">Checkouts</span>${rows}</div>` : '';
 }
@@ -1732,7 +1820,7 @@ function f5Throw(g) {
     const v = r[1], to = L.rem[p] - v;
     if (v > 180) s = `${v}: over 180, no score`;
     else if (F5BOGEY.includes(v)) s = `${v}: bogey, no score`;
-    else if (to < -10) s = `${v}: bust`;
+    else if (to < -f5W(cat)) s = `${v}: bust`;
     else { L.rem[p] = to; s = `-${v}`; k = 'ok'; if (to <= 0) { L.win = p; s += ': checkout!'; k = 'win'; } }
   }
   L.log.push({p, n, s, k});
