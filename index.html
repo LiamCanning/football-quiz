@@ -55,6 +55,9 @@ nav a.on{color:#111111;box-shadow:inset 0 -3px 0 var(--blue)}
 /* crest */
 .cr{display:inline-grid;place-items:center;flex:none;border-radius:50%;background:radial-gradient(circle at 50% 40%,#ffffff,#ffffff);box-shadow:0 0 0 2px #1111111b,0 6px 18px #11111128;overflow:hidden}
 .cr img,.lgplate img{display:block;object-fit:contain}
+/* initials sit under every crest until its image has actually loaded: never a blank circle */
+.cr{position:relative}.cr[data-t]::before{content:attr(data-t);position:absolute;inset:0;display:grid;place-items:center;font:800 var(--f,18px)/1 Inter,system-ui,sans-serif;color:#566070}
+.cr:has(img.ok)::before,.cr.txt::before{content:none}.cr img:not(.ok){opacity:0}
 .cr.txt{font-family:Inter,system-ui,sans-serif;font-weight:800;color:#566070}
 .lgplate{display:inline-grid;place-items:center;background:#ffffff;border-radius:14px;padding:8px;box-shadow:0 6px 18px #11111128}
 
@@ -598,11 +601,11 @@ nav a{color:#3d4450}nav a.on{color:#111;box-shadow:inset 0 -4px 0 #facc15}
 </div><div class="sbar"><div class="wrap sb" id="sb"></div></div></header>
 <main id="app"><div class="wrap hero"><h1>Loading the quiz</h1></div></main>
 <div class="wrap"><footer>Transfers, fees, goals, heights and careers from Transfermarkt's open dataset (data to the end of 2025/26; fees as Transfermarkt records them). Club badges from Transfermarkt. Loans are excluded where the data shows the player going back to his old club.</footer></div>
-<script src="data.js?v=261222f"></script>
-<script src="xis.js?v=261222f"></script>
-<script src="games2.js?v=261222f"></script>
-<script src="geo.js?v=261222f"></script>
-<script src="games3.js?v=261222f"></script>
+<script src="data.js?v=261222g"></script>
+<script src="xis.js?v=261222g"></script>
+<script src="games2.js?v=261222g"></script>
+<script src="geo.js?v=261222g"></script>
+<script src="games3.js?v=261222g"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -626,7 +629,7 @@ function crest(id, s = 56) {
     return `<span class="cr txt" style="width:${s}px;height:${s}px;font-size:${s * .36}px">${esc(t)}</span>`;
   }
   const inner = Math.round(s * .82);
-  return `<span class="cr" style="width:${s}px;height:${s}px" data-t="${esc(crT(id))}" data-f="${Math.round(s * .36)}"><img src="c/${id}.webp" width="${inner}" height="${inner}" alt="" onerror="crErr(this)"></span>`;
+  return `<span class="cr" style="width:${s}px;height:${s}px;--f:${Math.round(s * .36)}px" data-t="${esc(crT(id))}" data-f="${Math.round(s * .36)}"><img src="c/${id}.webp?v=261222g" width="${inner}" height="${inner}" alt="" onload="this.classList.add('ok')" onerror="crErr(this)"></span>`;
 }
 /* a crest that fails to load is fetched once more, then shows the club's initials: never a blank circle */
 const crT = id => nm(id).replace(/^(FC|AC|AS|SS|SL|SC|CF|CD|RC|1\.)\s+/i, '').split(/\s+/).map(w => w[0]).join('').slice(0, 3);
@@ -703,6 +706,16 @@ function deal(k) {
     pool.forEach(i => (by[qzType(G2[k][i])] ??= []).push(i));
     for (let j = 0; hand.length < n && j < n * 5; j++) { const t = by[pat[j % 5]]; if (t?.length) hand.push(t.shift()); }
     hand = shuffle([...hand, ...pool.filter(i => !hand.includes(i)).slice(0, n - hand.length)]);
+  }
+  /* Rank It: football every other question, the rest rotate science, geography, general */
+  if (k === 'rk') {
+    const by = {}; pool.forEach(i => (by[G2[k][i].c || 'gen'] ??= []).push(i));
+    const ot = ['sci', 'geo', 'gen']; hand = [];
+    for (let j = 0, o = 0; hand.length < n && j < n * 4; j++) {
+      if (j % 2 === 0 && by.fb?.length) { hand.push(by.fb.shift()); continue; }
+      for (let t = 0; t < 3; t++) { const b = by[ot[(o + t) % 3]]; if (b?.length) { hand.push(b.shift()); o += t + 1; break; } }
+    }
+    hand = [...hand, ...pool.filter(i => !hand.includes(i))].slice(0, n);
   }
   /* pinned questions (2026: most-streamed song, highest-grossing film) are in every hand */
   const pin = ix.filter(i => G2[k][i].pin);
