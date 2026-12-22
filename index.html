@@ -195,9 +195,12 @@ footer{color:var(--mut);font-size:14px;padding:24px 0 40px;border-top:1px solid 
 .f5sc{display:grid;gap:10px;margin:16px 0}.f5sc.n2{grid-template-columns:1fr 1fr}.f5sc.n3{grid-template-columns:repeat(3,1fr)}.f5sc.n4{grid-template-columns:repeat(2,1fr)}
 .f5p{padding:12px 14px;text-align:center;background:#eef0f4;box-shadow:inset 0 0 0 1px #9aa3b2}.f5p small{display:block;font-weight:700;color:var(--mut);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f5p b{display:block;font:800 clamp(52px,12vw,84px)/1 Inter,system-ui,sans-serif}.f5p i{font:700 14px Inter,system-ui,sans-serif;color:var(--gold);font-style:normal}
 .f5p.on{box-shadow:inset 0 0 0 2px var(--gold);background:#e3e7ee}.f5p.won{box-shadow:inset 0 0 0 2px #15803d;background:#dcfce7}
-.f5msg{padding:12px 16px;margin:10px 0;font-size:20px;background:#eef0f4;box-shadow:inset 0 0 0 1px #9aa3b2}.f5msg em{font-style:normal;font-weight:800;margin-left:6px}.f5msg.ok em{color:#166534}.f5msg.bad em{color:#b91c1c}.f5msg.win{background:#dcfce7}.f5msg.win em{color:var(--gold)}
+.f5msg{padding:12px 16px;margin:10px 0;font-size:20px;background:#eef0f4;box-shadow:inset 0 0 0 1px #9aa3b2}.f5msg em{font-style:normal;font-weight:800;margin-left:6px}.f5msg.ok em{color:#166534}.f5msg.bad em,.f5msg em.no{color:#b91c1c}.f5msg.win{background:#dcfce7}.f5msg.win em{color:var(--gold)}
 .f5form{display:flex;gap:8px;margin-top:12px}.f5form .inp{flex:1;min-width:0;font-size:20px}
 .f5log{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:4px}.f5log li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:10px;padding:6px 10px;background:#eef0f4;font-size:15px}.f5log b{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.f5log em{font-style:normal;font-weight:700}.f5log .ok{color:#166534}.f5log .bad{color:#b91c1c}.f5log .win{color:var(--gold)}
+.f5form{position:relative}.f5form .acdd{top:100%;left:0;right:0}
+.txnat{margin:10px 0;padding:10px 12px;border-radius:10px;background:#fef9c3;box-shadow:inset 0 0 0 2px #eab308}.txnat p{margin:0 0 6px;font-size:16px}.txp .nt i{font-style:normal;font-weight:800;font-size:11px}.txp .nt i.t0{color:#1d4ed8}.txp .nt i.t1{color:#b91c1c}
+.f5outs{display:grid;gap:8px;margin-top:12px}.f5out{padding:10px 12px;background:#eef0f4;box-shadow:inset 0 0 0 1px #9aa3b2;border-radius:10px}.f5out.on{box-shadow:inset 0 0 0 2px var(--gold)}.f5out small{display:block;font-weight:800;font-size:15px}.f5out p{margin:4px 0 0;font-size:15px;line-height:1.4}.f5out em{font-style:normal;font-weight:800}
 .f5list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:340px;overflow:auto}.f5list span{font-size:14px;padding:3px 8px;background:#eef0f4}.f5list span.u{opacity:.35;text-decoration:line-through}.f5list span.o b{color:#b91c1c}.f5list span.b b{color:#a34a00}.f5list b{color:var(--gold)}
 .pxhd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:14px 0}.pxhd span{font:800 clamp(30px,7vw,44px)/1 Inter,system-ui,sans-serif}.pxhd b{font:700 16px Inter,system-ui,sans-serif;color:var(--gold)}.pxhd em{flex-basis:100%;font-style:normal;font-size:19px;color:var(--ink)}
 .pxcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pxcol{display:grid;gap:8px;align-content:start}.pxt{display:flex;justify-content:space-between;align-items:baseline;font:800 20px Inter,system-ui,sans-serif}.pxt span{color:var(--gold);font-size:30px}
@@ -592,11 +595,11 @@ nav a{color:#3d4450}nav a.on{color:#111;box-shadow:inset 0 -4px 0 #facc15}
 </div><div class="sbar"><div class="wrap sb" id="sb"></div></div></header>
 <main id="app"><div class="wrap hero"><h1>Loading the quiz</h1></div></main>
 <div class="wrap"><footer>Transfers, fees, goals, heights and careers from Transfermarkt's open dataset (data to the end of 2025/26; fees as Transfermarkt records them). Club badges from Transfermarkt. Loans are excluded where the data shows the player going back to his old club.</footer></div>
-<script src="data.js"></script>
-<script src="xis.js"></script>
-<script src="games2.js"></script>
-<script src="geo.js"></script>
-<script src="games3.js"></script>
+<script src="data.js?v=261222d"></script>
+<script src="xis.js?v=261222d"></script>
+<script src="games2.js?v=261222d"></script>
+<script src="geo.js?v=261222d"></script>
+<script src="games3.js?v=261222d"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -1679,9 +1682,9 @@ const F5BOGEY = [163, 166, 169, 172, 173, 175, 176, 178, 179], F5LEGS = 5;
 function f5New() {
   const names = S.f5n || ['Team A', 'Team B'];
   const cats = shuffle(G3.f501.map((c, i) => i)).slice(0, F5LEGS);
-  S.f5 = {names, legs: cats.map(c => ({c, rem: names.map(() => 501), turn: 0, used: [], log: [], win: -1})), leg: 0, setup: !S.f5n, board: false};
+  S.f5 = {v: 2, names, legs: cats.map(c => ({c, rem: names.map(() => G3.f501[c].t || 501), turn: 0, used: [], log: [], win: -1})), leg: 0, setup: !S.f5n, board: false};
 }
-function F5g() { if (!S.f5) f5New(); $('#app').innerHTML = frame(gameOf('f501')); F5r(); }
+function F5g() { if (!S.f5 || S.f5.v !== 2) f5New(); $('#app').innerHTML = frame(gameOf('f501')); F5r(); }
 function f5Find(cat, g) { return cat.p.find(r => match(g, r[0])); }
 function F5r(msg) {
   const st = S.f5, nm = st.names;
@@ -1689,22 +1692,33 @@ function F5r(msg) {
     $('#body').innerHTML = `<div class="cut glow stage pop"><div class="qhd"><span class="tag2">Who is playing?</span><span class="muted small">2 to 4 players or teams. Host can join in.</span></div>
     <div class="f5set">${nm.map((n, i) => `<div class="f5in"><input class="inp" data-f5n="${i}" value="${esc(n)}" maxlength="18">${nm.length > 2 ? `<button class="btn ghost sm" data-f5x="${i}" type="button">Remove</button>` : ''}</div>`).join('')}</div>
     <div class="aprow">${nm.length < 4 ? `<button class="btn ghost" id="f5add" type="button">Add a player</button>` : ''}<button class="btn gold" id="f5go" type="button">Start: ${F5LEGS} legs</button></div>
-    <p class="muted small" style="margin-top:14px">Start on 501. Name a player from the category: his number comes off your score. Over 180 or a bogey number (${F5BOGEY.join(', ')}) scores nothing. Finish between 0 and -10 to win the leg. Go below -10 and you bust: no score.</p></div>`;
+    <p class="muted small" style="margin-top:14px">Start on 501 (two-club and smaller categories start on 301). Name a player from the category: his number comes off your score. Over 180 or a bogey number (${F5BOGEY.join(', ')}) scores nothing. Finish between 0 and -10 to win the leg. Go below -10 and you bust: no score.</p></div>`;
     return;
   }
   const L = st.legs[st.leg], cat = G3.f501[L.c];
   let h = `<div class="bar"><div class="chips">${st.legs.map((l, i) => `<button class="chip ${i === st.leg ? 'on' : ''} ${l.win >= 0 ? 'dn' : ''}" data-f5l="${i}">Leg ${i + 1}</button>`).join('')}</div><button class="btn ghost sm" id="f5setup" type="button">Players</button></div>`;
-  h += `<div class="cut glow stage pop"><div class="qhd"><span class="tag2">Leg ${st.leg + 1} of ${F5LEGS}</span><span class="muted small">Max 180. Bogeys score 0. Finish 0 to -10.</span></div><div class="qtext f5cat">${esc(cat.q)}</div>`;
+  h += `<div class="cut glow stage pop"><div class="qhd"><span class="tag2">Leg ${st.leg + 1} of ${F5LEGS}: ${cat.t || 501}</span><span class="muted small">Max 180. Bogeys score 0. Finish 0 to -10.</span></div><div class="qtext f5cat">${esc(cat.q)}</div>`;
   h += `<div class="f5sc n${nm.length}">${nm.map((n, i) => `<div class="f5p ${L.win < 0 && L.turn === i ? 'on' : ''} ${L.win === i ? 'won' : ''}"><small>${esc(n)}</small><b>${L.rem[i]}</b>${L.win === i ? '<i>Wins the leg</i>' : L.win < 0 && L.turn === i ? '<i>To throw</i>' : '<i>&nbsp;</i>'}</div>`).join('')}</div>`;
   if (msg) h += `<div class="f5msg ${msg.k}">${msg.t}</div>`;
-  if (L.win < 0) h += `<form class="f5form" id="f5f" autocomplete="off"><input class="inp" id="f5g" placeholder="${esc(nm[L.turn])}: name a player" autocapitalize="words"><button class="btn gold" type="submit">Throw</button><button class="btn ghost" type="button" id="f5miss">Miss</button></form>`;
+  if (L.win < 0) h += `<form class="f5form" id="f5f" autocomplete="off"><input class="inp" id="f5g" data-ac spellcheck="false" placeholder="${esc(nm[L.turn])}: name a player" autocapitalize="words"><button class="btn gold" type="submit">Throw</button><button class="btn ghost" type="button" id="f5miss">Miss</button></form>`;
   else h += `<div class="aprow">${st.leg < F5LEGS - 1 ? `<button class="btn gold" id="f5next" type="button">Next leg</button>` : `<span class="disp">${f5Tally()}</span>`}<button class="btn ghost" id="f5new" type="button">New game</button></div>`;
   if (L.log.length) h += `<ol class="f5log">${L.log.slice().reverse().map(x => `<li><b>${esc(nm[x.p])}</b><span>${esc(x.n)}</span><em class="${x.k}">${x.s}</em></li>`).join('')}</ol>`;
-  h += `<button class="btn ghost sm" id="f5board" type="button" style="margin-top:12px">${st.board ? 'Hide the list' : 'Host: show the list'}</button>`;
+  h += `<button class="btn ghost sm" id="f5board" type="button" style="margin-top:12px">${st.board ? 'Hide the list' : 'Host: list and checkouts'}</button>`;
+  if (st.board && L.win < 0) h += f5Outs(L, cat, nm);
   if (st.board) h += `<div class="f5list">${cat.p.map(r => `<span class="${L.used.includes(r[0]) ? 'u' : ''} ${r[1] > 180 ? 'o' : F5BOGEY.includes(r[1]) ? 'b' : ''}">${esc(r[0])} <b>${r[1]}</b></span>`).join('')}</div><p class="muted small">${esc(G3.f501asof)}</p>`;
   h += `</div>`;
   $('#body').innerHTML = h;
   if (L.win < 0) $('#f5g')?.focus();
+}
+function f5Outs(L, cat, nm) {
+  const rows = nm.map((n, i) => {
+    const r = L.rem[i]; if (r > 190) return '';
+    const ok = cat.p.filter(x => !L.used.includes(x[0]) && x[1] <= 180 && !F5BOGEY.includes(x[1]) && x[1] >= r && x[1] <= r + 10).sort((a, b) => a[1] - b[1]);
+    const ex = ok.filter(x => x[1] === r), near = ok.filter(x => x[1] !== r);
+    const li = a => a.slice(0, 8).map(x => `${esc(x[0])} <b>${x[1]}</b>`).join(', ') + (a.length > 8 ? ` and ${a.length - 8} more` : '');
+    return `<div class="f5out ${i === L.turn ? 'on' : ''}"><small>${esc(n)} on ${r}</small>${ex.length ? `<p><em>Exact:</em> ${li(ex)}</p>` : '<p><em>Exact:</em> nobody left on ' + r + '</p>'}${near.length ? `<p><em>Also finishes (${r} to ${r + 10}):</em> ${li(near)}</p>` : ''}</div>`;
+  }).join('');
+  return rows ? `<div class="f5outs"><span class="tag2">Checkouts</span>${rows}</div>` : '';
 }
 function f5Tally() { const st = S.f5, w = st.names.map((n, i) => st.legs.filter(l => l.win === i).length), top = Math.max(...w), ws = st.names.filter((n, i) => w[i] === top); return `${ws.join(' & ')} ${ws.length > 1 ? 'share it' : 'win'}, ${top} leg${top === 1 ? '' : 's'}`; }
 function f5Throw(g) {
@@ -1853,21 +1867,25 @@ document.addEventListener('click', e => {
   dxAward(); save(); SB(); DXr();
 });
 
-const TXL = 'Top XI', TXROWS = [['FWD', [8, 9, 10]], ['MID', [5, 6, 7]], ['DEF', [1, 2, 3, 4]], ['GK', [0]]];
+const TXL = 'Top XI', TXROWS = [['FWD', [8, 9, 10]], ['MID', [5, 6, 7]], ['DEF', [4, 3, 2, 1]], ['GK', [0]]];
 function txNew() {
   const rc = S.tx?.rc || [], pool = G3.topxi.map((x, i) => i).filter(i => !rc.slice(-(G3.topxi.length - 1)).includes(i));
   const q = shuffle(pool.length ? pool : G3.topxi.map((x, i) => i))[0];
-  S.tx = {q, hit: {}, nat: {}, all: false, msg: null, rc: [...rc, q].slice(-G3.topxi.length)};
+  S.tx = {v: 2, q, hit: {}, nat: {}, sel: null, all: false, msg: null, rc: [...rc, q].slice(-G3.topxi.length)};
 }
-function TXg() { if (!S.tx || !G3.topxi[S.tx.q]) txNew(); $('#app').innerHTML = frame(gameOf('xi')); TXr(); }
+function txNat(st, j) { const a = st.nat[j]; return Array.isArray(a) ? a : []; }
+function TXg() { if (!S.tx || !G3.topxi[S.tx.q] || S.tx.v !== 2) txNew(); $('#app').innerHTML = frame(gameOf('xi')); TXr(); }
 function TXr() {
   const st = S.tx, Q = G3.topxi[st.q], t = T(), nm = i => esc(t.names[i]), left = Q.p.filter((x, i) => st.hit[i] == null).length;
   let h = `<div class="cut glow stage pop"><div class="txhead"><b>Premier League ${esc(Q.s)}</b><span>Most ${esc(Q.st.toLowerCase())}${Q.gk !== Q.st ? ` · keeper: ${esc(Q.gk.toLowerCase())}` : ''}</span></div>`;
-  h += `<p class="muted small" style="text-align:center;margin:6px 0 0">2 pts a player. Tap a shirt for his nationality: then he is worth 1.</p>`;
-  h += `<div class="txpitch">${TXROWS.map(([pos, ix]) => `<div class="txline">${ix.map(i => { const P = Q.p[i], w = st.hit[i], show = w != null || st.all; return `<button type="button" class="txp ${w != null ? 'open t' + w : st.all ? 'miss' : ''}" data-txp="${i}"><b>${P[4]}</b><span class="cl">${esc(P[1])}</span><span class="nm">${show ? esc(P[0]) : pos}</span>${st.nat[i] || show ? `<span class="nt">${esc(P[2])}</span>` : ''}</button>`; }).join('')}</div>`).join('')}</div>`;
+  h += `<p class="muted small" style="text-align:center;margin:6px 0 0">2 pts a player. A team can tap a shirt for his nationality: that player is then worth 1 to that team only.</p>`;
+  h += `<div class="txpitch">${TXROWS.map(([pos, ix]) => `<div class="txline">${ix.map(i => { const P = Q.p[i], w = st.hit[i], show = w != null || st.all; return `<button type="button" class="txp ${w != null ? 'open t' + w : st.all ? 'miss' : ''}" data-txp="${i}"><b>${P[4]}</b><span class="cl">${esc(P[1])}</span><span class="nm">${show ? esc(P[0]) : esc(P[3])}</span>${txNat(st, i).length || show ? `<span class="nt">${esc(P[2])}${!show ? txNat(st, i).map(k => ` <i class="t${k}">${esc(t.names[k])}</i>`).join('') : ''}</span>` : ''}</button>`; }).join('')}</div>`).join('')}</div>`;
+  const sp = st.sel != null && st.hit[st.sel] == null && !st.all ? Q.p[st.sel] : null;
+  if (sp) h += `<div class="txnat"><p>Nationality of the <b>${esc(sp[3])}</b> (${esc(sp[1])}, ${sp[4]}). Which team asked? He is then worth 1 to them; the other team can still score 2.</p><div class="aprow">${[0, 1].map(k => `<button class="btn t${k} " data-txn="${k}" type="button">${nm(k)}${txNat(st, st.sel).includes(k) ? ' (asked)' : ''}</button>`).join('')}<button class="btn ghost" data-txn="x" type="button">Cancel</button></div></div>`;
   if (st.msg) h += `<div class="f5msg ${st.msg.k}">${st.msg.t}</div>`;
-  if (!st.all && left) h += `<div class="t5in">${[0, 1].map(i => `<form class="f5form t${i}" data-txf="${i}" autocomplete="off"><input class="inp" placeholder="${nm(i)}'s guess" autocapitalize="words"><button class="btn" type="submit">Check</button></form>`).join('')}</div>`;
-  h += `<div class="aprow">${!st.all && left ? `<button class="btn ghost" id="txall" type="button">Reveal the rest</button>` : ''}<button class="btn gold" id="txnew" type="button">New XI</button></div></div>`;
+  if (!st.all && left) h += `<div class="t5in">${[0, 1].map(i => `<form class="f5form t${i}" data-txf="${i}" autocomplete="off"><input class="inp" data-ac spellcheck="false" placeholder="${nm(i)}'s guess" autocapitalize="words"><button class="btn" type="submit">Check</button></form>`).join('')}</div>`;
+  h += `<div class="aprow">${!st.all && left ? `<button class="btn ghost" id="txall" type="button">Reveal the rest</button>` : ''}<button class="btn gold" id="txnew" type="button">New XI</button></div>`;
+  h += `<details class="host"><summary>Host answer sheet</summary><table>${Q.p.map(P => `<tr><td>${esc(P[3])}</td><td><b>${esc(P[0])}</b></td><td class="muted">${esc(P[1])}, ${esc(P[2])}</td><td>${P[4]}</td></tr>`).join('')}</table>${Q.note ? `<p class="muted small">${esc(Q.note)}</p>` : ''}</details></div>`;
   $('#body').innerHTML = h;
 }
 document.addEventListener('submit', e => {
@@ -1877,19 +1895,21 @@ document.addEventListener('submit', e => {
   const all = Q.p.map((P, j) => j).filter(j => match(g, Q.p[j][0]) || norm(g) === norm(Q.p[j][0])), j = all.find(j => st.hit[j] == null) ?? all[0];
   if (j == null) st.msg = {k: 'bad', t: `<b class="t${i}">${esc(t.names[i])}</b> ${esc(g)}: <em>not in this XI</em>`};
   else if (st.hit[j] != null) st.msg = {k: 'bad', t: `${esc(Q.p[j][0])}: <em>already found</em>`};
-  else { const pts = st.nat[j] ? 1 : 2; st.hit[j] = i; t.hist.push({team: i, pts, label: TXL, ans: Q.p[j][0], q: st.q, key: key + j}); st.msg = {k: 'ok', t: `<b class="t${i}">${esc(t.names[i])}</b> ${esc(Q.p[j][0])} (${esc(Q.p[j][1])}, ${Q.p[j][4]}): <em>+${pts}</em>`}; }
+  else { const pts = txNat(st, j).includes(i) ? 1 : 2; st.hit[j] = i; st.sel = null; t.hist.push({team: i, pts, label: TXL, ans: Q.p[j][0], q: st.q, key: key + j}); st.msg = {k: 'ok', t: `<b class="t${i}">${esc(t.names[i])}</b> ${esc(Q.p[j][0])} (${esc(Q.p[j][1])}, ${Q.p[j][4]}): <em>+${pts}</em>`}; }
   save(); SB(); TXr(); document.querySelector(`[data-txf="${i}"] input`)?.focus();
 });
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-txp],#txall,#txnew'); if (!b || !S.tx) return;
+  const b = e.target.closest('[data-txp],[data-txn],#txall,#txnew'); if (!b || !S.tx) return;
   const st = S.tx; st.msg = null;
-  if (b.dataset.txp) { const j = +b.dataset.txp; if (st.hit[j] != null || st.all) return; st.nat[j] = true; }
+  if (b.dataset.txp) { const j = +b.dataset.txp; if (st.hit[j] != null || st.all) return; st.sel = st.sel === j ? null : j; }
+  else if (b.dataset.txn) { if (b.dataset.txn !== 'x' && st.sel != null) { const k = +b.dataset.txn, a = txNat(st, st.sel); st.nat[st.sel] = a.includes(k) ? a.filter(x => x !== k) : [...a, k]; } st.sel = null; }
   else if (b.id === 'txall') st.all = true; else txNew();
   save(); TXr();
 });
 
 const HHL = 'Head to Head', HHPTS = 2, HHSECS = 30;
-const HHDEF = [['Josh', 'James'], ['Ben', 'Oz'], ['Sam', 'Dave']];
+/* everyone plays each opponent once; topic category fixed per match */
+const HHDEF = [['Josh', 'James', 'Football'], ['Ben', 'Oz', 'Football'], ['Dave', 'Sam', 'Geography'], ['Josh', 'Oz', 'Football'], ['Ben', 'Sam', 'Geography'], ['Dave', 'James', 'Science'], ['Josh', 'Sam', 'Football'], ['Ben', 'James', 'Football'], ['Dave', 'Oz', 'Science']];
 let hhTick = null, hhFlip = false;
 let hhAC = null;
 function hhBeep(f, d) { try { hhAC ??= new (window.AudioContext || window.webkitAudioContext)(); const o = hhAC.createOscillator(), g = hhAC.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(.25, hhAC.currentTime); g.gain.exponentialRampToValueAtTime(.001, hhAC.currentTime + d); o.connect(g).connect(hhAC.destination); o.start(); o.stop(hhAC.currentTime + d); } catch {} }
@@ -1900,11 +1920,12 @@ function hhStop() { if (hhTick) { clearInterval(hhTick); hhTick = null; } docume
 function hhAward(st, r, p, res) { const t = T(), key = K('hh' + st.m); r.res = res; const win = res === 'made' ? r.by : 1 - r.by; t.hist = t.hist.filter(x => x.key !== key); t.hist.push({team: hhTeam(p, win), pts: HHPTS, label: HHL, ans: p.n[win], q: st.m, key}); SB(); }
 function hhNew() {
   hhStop();
-  const prev = S.hh, pairs = prev?.pairs || HHDEF.map(p => ({n: [...p], side: 0}));
-  const topics = shuffle(G3.h2h.map((x, i) => i));
-  S.hh = {pairs, m: 0, topics, ti: 0, rows: pairs.map((_, i) => ({topic: topics[i], bid: 0, by: null, phase: 'bid', left: HHSECS, got: 0, hit: {}, res: null})), setup: false};
+  const prev = S.hh?.v === 2 ? S.hh : null, pairs = prev?.pairs || HHDEF.map(p => ({n: [p[0], p[1]], side: 0, c: p[2]}));
+  const topics = shuffle(G3.h2h.map((x, i) => i)), used = new Set();
+  const pick = c => { const i = topics.find(x => !used.has(x) && (!c || G3.h2h[x].c === c)) ?? topics.find(x => !used.has(x)) ?? topics[0]; used.add(i); return i; };
+  S.hh = {v: 2, pairs, m: 0, topics, ti: 0, rows: pairs.map(p => ({topic: pick(p.c), bid: 0, by: null, phase: 'bid', left: HHSECS, got: 0, hit: {}, res: null})), setup: false};
 }
-function HHg() { if (!S.hh || !G3.h2h) hhNew(); $('#app').innerHTML = frame(gameOf('h2h')); HHr(); }
+function HHg() { if (!S.hh || !G3.h2h || S.hh.v !== 2) hhNew(); $('#app').innerHTML = frame(gameOf('h2h')); HHr(); }
 function hhTeam(p, k) { return k === 0 ? p.side : 1 - p.side; }
 function hhList(Q, r, live) { r.hit ??= {}; const n = Q.a.length, ix = Q.a.map((x, i) => i).sort((a, b) => Q.a[a].localeCompare(Q.a[b]));
   const long = Math.max(...Q.a.map(x => x.length)), cols = n > 30 ? 3 : n > 12 ? (long > 20 ? 2 : 3) : 2;
@@ -1959,7 +1980,7 @@ document.addEventListener('click', e => {
   else if (b.id === 'hhup') r.bid = Math.min(G3.h2h[r.topic].a.length, r.bid + 1);
   else if (b.id === 'hhdn') r.bid = Math.max(0, r.bid - 1);
   else if (b.dataset.hhby) r.by = +b.dataset.hhby;
-  else if (b.id === 'hhtopic') { st.skip ??= []; st.skip.push(r.topic); let free = st.topics.filter(x => !st.rows.some(y => y.topic === x) && !st.skip.includes(x)); if (!free.length) { st.skip = [r.topic]; free = st.topics.filter(x => !st.rows.some(y => y.topic === x)); } r.topic = free[0]; r.bid = 0; r.by = null; r.hit = {}; r.got = 0; }
+  else if (b.id === 'hhtopic') { st.skip ??= []; st.skip.push(r.topic); const cat = G3.h2h[r.topic].c, same = x => G3.h2h[x].c === cat; let free = st.topics.filter(x => same(x) && !st.rows.some(y => y.topic === x) && !st.skip.includes(x)); if (!free.length) { st.skip = [r.topic]; free = st.topics.filter(x => same(x) && x !== r.topic && !st.skip.includes(x)); } if (!free.length) free = [r.topic]; r.topic = free[0]; r.bid = 0; r.by = null; r.hit = {}; r.got = 0; }
   else if (b.id === 'hhgo') { hhBeep(880, .15); hhFlip = true; r.phase = 'run'; r.left = HHSECS; r.got = 0; r.hit = {}; }
   else if (b.id === 'hhend') r.phase = 'done';
   else if (b.dataset.hhres) hhAward(st, r, p, b.dataset.hhres);
@@ -1974,11 +1995,11 @@ function T5g() { if (!S.t5) t5New(); $('#app').innerHTML = frame(gameOf('t5')); 
 function T5r() {
   const st = S.t5, Q = G3.t5[st.list[st.q]], hit = st.hit[st.q] ??= {}, all = st.all[st.q], t = T(), nm = i => esc(t.names[i]), ans = [...Q.a, ...Q.alt];
   let h = `<div class="bar"><div class="chips">${st.list.map((x, i) => `<button class="chip ${i === st.q ? 'on' : ''} ${st.all[i] ? 'dn' : ''}" data-t5q="${i}">${i + 1}</button>`).join('')}</div></div>`;
-  h += `<div class="cut glow stage pop"><div class="qhd"><span class="tag2">Top Five ${st.q + 1} of ${st.list.length}</span><span class="muted small">Teams take turns. 1 pt for every one you find.</span></div><div class="qtext">${esc(Q.q)}</div>`;
+  h += `<div class="cut glow stage pop"><div class="qhd"><span class="tag2">Top Five ${st.q + 1} of ${st.list.length}</span><span class="muted small">Teams take turns. 1 pt for every one found.</span></div><div class="qtext">${esc(Q.q)}</div>`;
   h += `<ol class="t5">${Q.a.map((r, i) => { const w = hit[i]; return `<li class="${w != null ? 'open t' + w : all ? 'open miss' : ''}"><b>${i + 1}</b><span>${w != null || all ? esc(r[0]) : ''}</span><em>${w != null || all ? r[1] : ''}</em></li>`; }).join('')}</ol>`;
   if (Q.alt.length) h += `<p class="muted small">Also accepted: ${Q.alt.map(r => esc(r[0])).join(', ')}</p>`;
   if (st.msg) h += `<div class="f5msg ${st.msg.k}">${st.msg.t}</div>`;
-  if (!all) h += `<div class="t5in">${[0, 1].map(i => `<form class="f5form t${i}" data-t5f="${i}" autocomplete="off"><input class="inp" placeholder="${nm(i)}'s answer" autocapitalize="words"><button class="btn" type="submit">Check</button></form>`).join('')}</div><div class="aprow"><button class="btn ghost" id="t5all" type="button">Reveal the rest</button></div>`;
+  if (!all) h += `<div class="t5in">${[0, 1].map(i => `<form class="f5form t${i}" data-t5f="${i}" autocomplete="off"><input class="inp" data-ac placeholder="${nm(i)}: one name" autocapitalize="words" spellcheck="false"><button class="btn" type="submit">Check</button></form>`).join('')}</div><p class="grtip">Type one name in that team's box and press Check: it lights up in the list and scores 1 pt. Several at once also works, separated by commas (Kane, Son, Defoe).</p><div class="aprow"><button class="btn ghost" id="t5all" type="button">Reveal the rest</button></div><details class="host"><summary>Host answers</summary><table>${Q.a.map((r, i) => `<tr><td>${i + 1}</td><td><b>${esc(r[0])}</b></td><td>${r[1]}</td></tr>`).join('')}${Q.alt.map(r => `<tr><td>=5</td><td><b>${esc(r[0])}</b></td><td>${r[1]}</td></tr>`).join('')}</table>${Q.note ? `<p class="muted small">${esc(Q.note)}</p>` : ''}</details>`;
   else h += `${Q.note ? `<p class="qnote">${esc(Q.note)}</p>` : ''}<div class="aprow">${st.q < st.list.length - 1 ? `<button class="btn gold" id="t5next" type="button">Next list</button>` : ''}</div>`;
   $('#body').innerHTML = h + `</div>`;
 }
@@ -1986,11 +2007,16 @@ document.addEventListener('submit', e => {
   const f = e.target.closest('[data-t5f]'); if (!f || !S.t5) return; e.preventDefault();
   const st = S.t5, i = +f.dataset.t5f, g = f.querySelector('input').value.trim(); if (!g) return;
   const Q = G3.t5[st.list[st.q]], hit = st.hit[st.q] ??= {}, t = T(), key = K('t5' + st.q + '_');
-  let j = Q.a.findIndex(r => match(g, r[0]) || norm(g) === norm(r[0]));
-  if (j < 0 && Q.alt.some(r => match(g, r[0]))) j = Q.a.length - 1;
-  if (j < 0) st.msg = {k: 'bad', t: `<b class="t${i}">${esc(t.names[i])}</b> ${esc(g)}: <em>not in the five</em>`};
-  else if (hit[j] != null) st.msg = {k: 'bad', t: `${esc(Q.a[j][0])}: <em>already found</em>`};
-  else { hit[j] = i; t.hist.push({team: i, pts: 1, label: T5L, ans: Q.a[j][0], q: st.q, key: key + j}); st.msg = {k: 'ok', t: `<b class="t${i}">${esc(t.names[i])}</b> ${esc(Q.a[j][0])}: <em>number ${j + 1}, +1</em>`}; if (Object.keys(hit).length === Q.a.length) st.all[st.q] = true; }
+  const out = []; let got = 0;
+  for (const x of g.split(/\s*[,;]\s*|\s+and\s+/i).filter(Boolean)) {
+    let j = Q.a.findIndex(r => match(x, r[0]) || norm(x) === norm(r[0]));
+    if (j < 0 && Q.alt.some(r => match(x, r[0]))) j = Q.a.length - 1;
+    if (j < 0) out.push(`${esc(x)}: <em class="no">not in the five</em>`);
+    else if (hit[j] != null) out.push(`${esc(Q.a[j][0])}: <em class="no">already found</em>`);
+    else { hit[j] = i; got++; t.hist.push({team: i, pts: 1, label: T5L, ans: Q.a[j][0], q: st.q, key: key + j}); out.push(`${esc(Q.a[j][0])}: <em>number ${j + 1}, +1</em>`); }
+  }
+  if (Object.keys(hit).length === Q.a.length) st.all[st.q] = true;
+  st.msg = {k: got ? 'ok' : 'bad', t: `<b class="t${i}">${esc(t.names[i])}</b> ${out.join('<br>')}`};
   save(); SB(); T5r(); document.querySelector(`[data-t5f="${i}"] input`)?.focus();
 });
 document.addEventListener('click', e => {
